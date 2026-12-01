@@ -148,7 +148,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
             <?php if ($items === []): ?>
                 <tr><td colspan="7"><div class="empty-state"><span aria-hidden="true">▤</span><strong>Data belum tersedia</strong><p>Tambahkan item souvenir atau inventaris untuk memulai pencatatan.</p></div></td></tr>
             <?php else: foreach ($items as $item): ?>
-                <tr>
+                <tr data-souvenir-record="<?= esc(json_encode($item, $jsonFlags), 'attr') ?>">
                     <?php $unitLabel = $units[$item['satuan'] ?? 'pcs'] ?? ucfirst((string) ($item['satuan'] ?? 'pcs')); ?>
                     <td><strong><?= esc($item['nama_item']) ?></strong></td>
                     <td><?= esc($item['jenis'] ?? 'Souvenir') ?></td>
@@ -669,19 +669,22 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     document.getElementById('souvenirReturnDetailEdit')?.addEventListener('click', () => {
         if (!returnRecords[returnSelectedId]) return; close(returnDetailModal, false); openReturnForm(returnSelectedId, returnRecords[returnSelectedId]);
     });
-    document.querySelectorAll('[data-souvenir-edit]').forEach((trigger) => trigger.addEventListener('click', () => {
-        const id = trigger.dataset.souvenirEdit; if (!records[id]) return;
-        lastTrigger = trigger; openForm(id, records[id]);
-    }));
-    document.querySelectorAll('[data-souvenir-view]').forEach((trigger) => trigger.addEventListener('click', () => {
-        const id = trigger.dataset.souvenirView; const record = records[id]; if (!record) return;
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-souvenir-edit], [data-souvenir-view]');
+        if (!trigger) return;
+        const id = trigger.dataset.souvenirEdit || trigger.dataset.souvenirView;
+        let record;
+        try { record = JSON.parse(trigger.closest('[data-souvenir-record]')?.dataset.souvenirRecord || 'null'); } catch { return; }
+        if (!id || !record) return;
+        records[id] = record;
+        if (trigger.hasAttribute('data-souvenir-edit')) { lastTrigger = trigger; openForm(id, record); return; }
         selectedId = id; lastTrigger = trigger;
         detailModal.querySelectorAll('[data-souvenir-detail]').forEach((element) => {
             const key = element.dataset.souvenirDetail; const value = record[key];
             element.textContent = key === 'keterangan' ? (value || '—') : (value === null || value === undefined ? '—' : (key === 'nama_item' || key === 'jenis' ? value : (key === 'satuan' ? (String(value).charAt(0).toUpperCase() + String(value).slice(1)) : number.format(Number(value)))));
         });
         open(detailModal);
-    }));
+    });
     document.getElementById('souvenirDetailEdit').addEventListener('click', () => {
         if (!records[selectedId]) return; close(detailModal, false); openForm(selectedId, records[selectedId]);
     });

@@ -107,7 +107,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
                 <?php if ($records === []): ?>
                     <tr><td colspan="6"><div class="empty-state"><span aria-hidden="true">▤</span><strong>Belum ada data ATK Kantor</strong><p>Tambahkan data alat tulis kantor untuk mulai mencatat persediaan.</p></div></td></tr>
                 <?php else: foreach ($records as $record): ?>
-                    <tr>
+                    <tr data-atk-record="<?= esc(json_encode($record, $jsonFlags), 'attr') ?>">
                         <td><?= esc($record['nama_barang']) ?></td>
                         <td><?= esc($record['merek'] ?: '—') ?></td>
                         <td><span class="quantity-value"><span class="quantity-number"><?= number_format((int) $record['stok_barang'], 0, ',', '.') ?></span><span class="unit-value"><?= esc($record['satuan'] ?? 'Pcs') ?></span></span></td>
@@ -238,9 +238,22 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     const applyPickupFilter = () => { const query = (document.querySelector('[data-atk-proof-search]')?.value || '').trim().toLocaleLowerCase('id-ID'); const date = document.querySelector('[data-atk-proof-date]')?.value || ''; document.querySelectorAll('[data-atk-pickup-row]').forEach((row) => { row.hidden = (query !== '' && !row.dataset.search.includes(query)) || (date !== '' && row.dataset.date !== date); }); };
     document.querySelector('[data-atk-proof-filter]')?.addEventListener('submit', (event) => { event.preventDefault(); applyPickupFilter(); });
     document.querySelector('[data-atk-proof-reset]')?.addEventListener('click', () => { const search = document.querySelector('[data-atk-proof-search]'); const date = document.querySelector('[data-atk-proof-date]'); if (search) search.value = ''; if (date) date.value = ''; applyPickupFilter(); });
-    document.querySelectorAll('[data-atk-view]').forEach((trigger) => trigger.addEventListener('click', () => { const id = trigger.dataset.atkView; const record = records[id]; if (!record) return; selectedId = id; lastTrigger = trigger; detailModal.querySelectorAll('[data-atk-detail]').forEach((element) => { const key = element.dataset.atkDetail; const value = record[key]; element.textContent = ['stok_barang', 'terpakai'].includes(key) ? `${number.format(Number(value || 0))} ${record.satuan || 'Pcs'}` : (value || '—'); }); open(detailModal); }));
-    document.querySelectorAll('[data-atk-edit]').forEach((trigger) => trigger.addEventListener('click', () => { const id = trigger.dataset.atkEdit; if (!records[id]) return; lastTrigger = trigger; openForm(id, records[id]); }));
-    document.querySelectorAll('[data-atk-delete]').forEach((trigger) => trigger.addEventListener('click', () => { const id = trigger.dataset.atkDelete; if (!id) return; lastTrigger = trigger; deleteForm.action = `${baseUrl}/${encodeURIComponent(id)}/hapus`; deleteLabel.textContent = trigger.dataset.atkDeleteLabel || 'ini'; open(deleteModal); }));
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-atk-view], [data-atk-edit], [data-atk-delete]');
+        if (!trigger) return;
+        const id = trigger.dataset.atkView || trigger.dataset.atkEdit || trigger.dataset.atkDelete;
+        if (!id) return;
+        lastTrigger = trigger;
+        if (trigger.hasAttribute('data-atk-delete')) { deleteForm.action = `${baseUrl}/${encodeURIComponent(id)}/hapus`; deleteLabel.textContent = trigger.dataset.atkDeleteLabel || 'ini'; open(deleteModal); return; }
+        let record;
+        try { record = JSON.parse(trigger.closest('[data-atk-record]')?.dataset.atkRecord || 'null'); } catch { return; }
+        if (!record) return;
+        records[id] = record;
+        if (trigger.hasAttribute('data-atk-edit')) { openForm(id, record); return; }
+        selectedId = id;
+        detailModal.querySelectorAll('[data-atk-detail]').forEach((element) => { const key = element.dataset.atkDetail; const value = record[key]; element.textContent = ['stok_barang', 'terpakai'].includes(key) ? `${number.format(Number(value || 0))} ${record.satuan || 'Pcs'}` : (value || '—'); });
+        open(detailModal);
+    });
     document.querySelector('[data-atk-detail-edit]')?.addEventListener('click', () => { if (!records[selectedId]) return; close(detailModal, false); openForm(selectedId, records[selectedId]); });
     document.querySelectorAll('[data-atk-close]').forEach((button) => button.addEventListener('click', () => close(formModal)));
     document.querySelectorAll('[data-atk-proof-close]').forEach((button) => button.addEventListener('click', () => close(proofModal)));
