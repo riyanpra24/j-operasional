@@ -51,6 +51,7 @@ class AtkKantor extends BaseController
             'pickupRecords' => $this->pickupRecords(),
             'pickupYears' => $this->pickupYears(),
             'pickupAtks' => (new AtkKantorModel())->where('stok_barang >', 0)->orderBy('nama_barang', 'ASC')->findAll(),
+            'stockReceiptItems' => (new AtkKantorModel())->orderBy('nama_barang', 'ASC')->findAll(),
             'pickupRecipients' => $this->pickupRecipients(),
             'pickupState' => session()->getFlashdata('atk_pickup_popup'),
             'pickupListOpen' => session()->getFlashdata('atk_pickup_list_open') === true,
@@ -137,6 +138,44 @@ class AtkKantor extends BaseController
         return $this->saveRecord();
     }
 
+    public function storeStockReceipt(): RedirectResponse
+    {
+        $id = filter_var($this->request->getPost('atk_id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $amount = $this->nonNegativeQuantity('jumlah_masuk');
+        $date = $this->dateValue($this->request->getPost('tanggal_masuk'));
+        $notes = trim((string) $this->request->getPost('keterangan'));
+        if ($id === false || $amount === null || $amount < 1 || $date === null || mb_strlen($notes) > 500) {
+            return redirect()->to(site_url(self::URL))->with('error', 'Pilih barang dan tanggal yang valid, isi jumlah masuk minimal 1, dan batasi keterangan hingga 500 karakter.');
+        }
+
+        $db = db_connect();
+        if (! $db->tableExists('agendaris_atk_stock_receipts')) return redirect()->to(site_url(self::URL))->with('error', 'Pembaruan database barang masuk ATK belum dijalankan.');
+        try {
+            $db->transBegin();
+            $item = $db->query('SELECT id, stok_barang, jumlah FROM agendaris_atk_kantor WHERE id = ? AND deleted_at IS NULL FOR UPDATE', [$id])->getRowArray();
+            if ($item === null) throw new \RuntimeException('Barang tidak ditemukan atau telah dihapus.');
+            if ((int) $item['stok_barang'] + $amount > 2147483647 || (int) $item['jumlah'] + $amount > 2147483647) throw new \RuntimeException('Jumlah stok melebihi batas yang diizinkan.');
+            if (! $db->table('agendaris_atk_kantor')->where('id', $id)->update([
+                'stok_barang' => (int) $item['stok_barang'] + $amount,
+                'jumlah' => (int) $item['jumlah'] + $amount,
+                'updated_at' => date('Y-m-d H:i:s'),
+            ])) throw new \RuntimeException('Stok ATK belum dapat diperbarui.');
+            if (! $db->table('agendaris_atk_stock_receipts')->insert([
+                'atk_id' => $id, 'jumlah' => $amount, 'tanggal_masuk' => $date,
+                'keterangan' => $notes === '' ? null : $notes,
+                'created_by' => trim((string) (session()->get('auth_display_name') ?: session()->get('auth_username') ?: 'Petugas Agendaris')),
+                'created_at' => date('Y-m-d H:i:s'),
+            ])) throw new \RuntimeException('Riwayat barang masuk belum dapat disimpan.');
+            if (! $db->transStatus()) throw new \RuntimeException('Barang masuk belum dapat disimpan.');
+            $db->transCommit();
+        } catch (\Throwable $error) {
+            $db->transRollback();
+            log_message('error', 'Barang masuk ATK gagal: {message}', ['message' => $error->getMessage()]);
+            return redirect()->to(site_url(self::URL))->with('error', 'Barang masuk ATK belum dapat disimpan. Periksa data dan coba lagi.');
+        }
+        return redirect()->to(site_url(self::URL))->with('success', 'Barang masuk ATK berhasil disimpan dan stok bertambah.');
+    }
+
     public function update(int $id): RedirectResponse
     {
         return $this->saveRecord($id, $this->findRecord($id));
@@ -145,7 +184,22 @@ class AtkKantor extends BaseController
     public function destroy(int $id): RedirectResponse
     {
         $this->findRecord($id);
-        if (! $this->deleteRecord(new AtkKantorModel(), 'agendaris_atk_kantor', $id)) {
+        $model = new AtkKantorModel();
+        $db = db_connect();
+        $hasReceipts = $db->tableExists('agendaris_atk_stock_receipts') && $db->table('agendaris_atk_stock_receipts')->where('atk_id', $id)->countAllResults() > 0;
+        if ($hasReceipts && $this->currentRoleIsAdmin()) {
+            $db->transStart();
+            $marked = $db->table('agendaris_atk_kantor')->where('id', $id)->update([
+                'deleted_by_role' => (string) session()->get('auth_role'),
+                'deleted_by_name' => (string) session()->get('auth_display_name'),
+            ]);
+            $deleted = $marked && $model->delete($id);
+            $db->transComplete();
+            $deleted = $deleted && $db->transStatus();
+        } else {
+            $deleted = $this->deleteRecord($model, 'agendaris_atk_kantor', $id);
+        }
+        if (! $deleted) {
             return redirect()->to(site_url(self::URL))->with('error', 'Data ATK Kantor belum dapat dihapus.');
         }
 
@@ -157,7 +211,7 @@ class AtkKantor extends BaseController
         $data = [
             'nama_barang' => trim((string) $this->request->getPost('nama_barang')),
             'merek' => trim((string) $this->request->getPost('merek')),
-            'stok_barang' => $this->nonNegativeQuantity('stok_barang'),
+            'stok_barang' => $id === null ? $this->nonNegativeQuantity('stok_barang') : (int) ($existing['stok_barang'] ?? 0),
             'satuan' => trim((string) $this->request->getPost('satuan')),
             'keterangan' => trim((string) $this->request->getPost('keterangan')),
         ];
@@ -172,7 +226,7 @@ class AtkKantor extends BaseController
         $values = [
             'nama_barang' => $data['nama_barang'],
             'merek' => $data['merek'],
-            'stok_barang' => (string) $this->request->getPost('stok_barang'),
+            'stok_barang' => $id === null ? (string) $this->request->getPost('stok_barang') : (string) ($existing['stok_barang'] ?? 0),
             'satuan' => $data['satuan'],
             'keterangan' => $data['keterangan'],
         ];
@@ -182,7 +236,8 @@ class AtkKantor extends BaseController
 
         $data['merek'] = $data['merek'] === '' ? null : $data['merek'];
         $data['keterangan'] = $data['keterangan'] === '' ? null : $data['keterangan'];
-        $data['jumlah'] = $data['stok_barang'] + ($id === null ? 0 : $this->usedQuantity($id));
+        if ($id === null) $data['jumlah'] = $data['stok_barang'];
+        else unset($data['stok_barang']);
         $data['kondisi'] = 'Baik';
         $model = new AtkKantorModel();
         $saved = $id === null ? $model->insert($data) : $model->update($id, $data);
@@ -299,12 +354,6 @@ class AtkKantor extends BaseController
             'jumlah_diambil' => (int) $row['jumlah_diambil'],
             'satuan' => (string) ($row['satuan'] ?: 'Pcs'),
         ], $rows);
-    }
-
-    private function usedQuantity(int $atkId): int
-    {
-        $row = $this->usageQuery()->where('item.atk_id', $atkId)->get()->getRowArray();
-        return (int) ($row['terpakai'] ?? 0);
     }
 
     private function usageQuery(): \CodeIgniter\Database\BaseBuilder

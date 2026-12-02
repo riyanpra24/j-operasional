@@ -228,9 +228,9 @@
     "semantic_hash": "e176a1960ff2eeb4400478e402e6cc7e"
   },
   "app/Config/Routes.php": {
-    "mtime": 1794214481.0505493,
-    "seen": 1794215009.277788,
-    "ast_hash": "0d59129d7a1ddaa7c33f45fca9fe7e84",
+    "mtime": 1796176637.5391715,
+    "seen": 1796176781.589462,
+    "ast_hash": "789a3b115d00dc07f6d3dce715cde226",
     "semantic_hash": ""
   },
   "app/Config/Routing.php": {
@@ -1302,9 +1302,9 @@
     "semantic_hash": "78e2a3cada5052f148c4865bac51d6ea"
   },
   "public/assets/app.js": {
-    "mtime": 1795053778.1505396,
-    "seen": 1795053934.4344459,
-    "ast_hash": "bc4c3323c9eeb92f81583885fd2f3061",
+    "mtime": 1796175606.9838555,
+    "seen": 1796175712.6898634,
+    "ast_hash": "ac0e963ae4d255134258f1edfbb18a1c",
     "semantic_hash": ""
   },
   "public/assets/lr-volume-editor-popup.js": {
@@ -6300,9 +6300,9 @@
     "semantic_hash": ""
   },
   "tests/agendaris/souvenir_inventaris.php": {
-    "mtime": 1793005515.6426919,
-    "seen": 1793005619.7958808,
-    "ast_hash": "e27b8e7cf3ffe5f0bfbd8dad14fabbe7",
+    "mtime": 1796177698.540636,
+    "seen": 1796177738.7430632,
+    "ast_hash": "4350f10f1700ae97791bc231b2298231",
     "semantic_hash": ""
   },
   "app/Database/Seeds/AgendarisSouvenirInventarisDummyData.php": {
@@ -6642,9 +6642,9 @@
     "semantic_hash": ""
   },
   "tests/agendaris/atk_kantor.php": {
-    "mtime": 1793072535.4563024,
-    "seen": 1793072744.9512973,
-    "ast_hash": "26958849c9ee70cca899b7375c7d7c89",
+    "mtime": 1796178147.5428023,
+    "seen": 1796178190.853742,
+    "ast_hash": "f46d09c4a7097055e6a7987c5372c6b6",
     "semantic_hash": ""
   },
   "app/Database/Seeds/AtkKantorDummyData.php": {
@@ -6708,9 +6708,9 @@
     "semantic_hash": ""
   },
   "app/Modules/Agendaris/Controllers/AtkKantor.php": {
-    "mtime": 1794214483.523811,
-    "seen": 1794215009.2789989,
-    "ast_hash": "955c7aa3d524c081b69dff15559d1728",
+    "mtime": 1796178561.1061137,
+    "seen": 1796178652.2141361,
+    "ast_hash": "53abf96178b5739ae3f8198d88d9fc82",
     "semantic_hash": ""
   },
   "app/Modules/Agendaris/Controllers/ProgresDokumen.php": {
@@ -6720,9 +6720,9 @@
     "semantic_hash": ""
   },
   "app/Modules/Agendaris/Controllers/SouvenirInventaris.php": {
-    "mtime": 1794214483.658092,
-    "seen": 1794215009.2790043,
-    "ast_hash": "22d778a4c2f1a091df0ed9c6cf11b9df",
+    "mtime": 1796178980.4528956,
+    "seen": 1796179071.1359308,
+    "ast_hash": "29a9917c39b7fd6f0c00475a74c8bc0b",
     "semantic_hash": ""
   },
   "app/Modules/Agendaris/Models/AgendarisInventarisPeminjamanItemModel.php": {
@@ -7044,9 +7044,9 @@
     "semantic_hash": ""
   },
   "app/Views/modules/agendaris/atk_kantor/index.php": {
-    "mtime": 1796095034.594662,
-    "seen": 1796095186.8782716,
-    "ast_hash": "3a16f15afc4bd0ec6f89fd0e4bc46a24",
+    "mtime": 1796178560.9029152,
+    "seen": 1796178652.2906492,
+    "ast_hash": "151d98800698bff3483b8503c460ed86",
     "semantic_hash": ""
   },
   "app/Views/modules/agendaris/dashboard.php": {
@@ -7122,21 +7122,21 @@
     "semantic_hash": ""
   },
   "app/Views/modules/agendaris/souvenir_inventaris/form.php": {
-    "mtime": 1794214486.0943308,
-    "seen": 1794215009.2798858,
-    "ast_hash": "a1c417e4643fb38348a8d3a460d6779d",
+    "mtime": 1796178710.8310664,
+    "seen": 1796178797.581866,
+    "ast_hash": "5438981773b127fc8617e619a5f0cc4f",
     "semantic_hash": ""
   },
   "app/Views/modules/agendaris/souvenir_inventaris/index.php": {
-    "mtime": 1796095035.0127413,
-    "seen": 1796095186.8901582,
-    "ast_hash": "968b638605781bb6ed581c03c7c5e648",
+    "mtime": 1796178710.4117713,
+    "seen": 1796178797.5818725,
+    "ast_hash": "8f2e1b49125b3092767b070c073f67bf",
     "semantic_hash": ""
   },
   "app/Views/modules/agendaris/souvenir_inventaris/show.php": {
-    "mtime": 1794214486.2983868,
-    "seen": 1794215009.27989,
-    "ast_hash": "ca1fe7498b25ed98f15de80dd2a17238",
+    "mtime": 1796177668.142479,
+    "seen": 1796177738.5151837,
+    "ast_hash": "70b90f36f34d771d82df6f9fc0d60899",
     "semantic_hash": ""
   },
   "app/Views/modules/akutansi/bopo_ytd.php": {
@@ -7326,15 +7326,15 @@
     "semantic_hash": ""
   },
   "app/Views/modules/sdm/data_magang.php": {
-    "mtime": 1794214488.6587815,
-    "seen": 1794215009.2799711,
-    "ast_hash": "76f767b181c6d2844e3571ba52f35747",
+    "mtime": 1796175691.4122992,
+    "seen": 1796175712.6839314,
+    "ast_hash": "336310d624210744f36e15470b4b51c3",
     "semantic_hash": ""
   },
   "app/Views/modules/sdm/document_modals.php": {
-    "mtime": 1794985365.2636988,
-    "seen": 1794985444.3041887,
-    "ast_hash": "d321f391faed39ac263bf70789f241c3",
+    "mtime": 1796175607.1944284,
+    "seen": 1796175712.6839354,
+    "ast_hash": "aa0f6609eded79cf15be206e829d5587",
     "semantic_hash": ""
   },
   "app/Views/modules/sdm/dokumen_masuk.php": {
@@ -7350,9 +7350,9 @@
     "semantic_hash": ""
   },
   "app/Views/modules/sdm/sdm_jatim.php": {
-    "mtime": 1794214489.3992848,
-    "seen": 1794215009.2799802,
-    "ast_hash": "14b4d4c10f1301601acbda335ce15ba6",
+    "mtime": 1796175691.705551,
+    "seen": 1796175712.6844969,
+    "ast_hash": "93d17857648dec3e32aa7fd3e214e308",
     "semantic_hash": ""
   },
   "app/Views/modules/sdm/sdm_jatim_list.php": {
@@ -7581,6 +7581,36 @@
     "mtime": 1795321011.917496,
     "seen": 1796095187.479538,
     "ast_hash": "4fb518868ddebd9b5daa8a35be6a3b69",
+    "semantic_hash": ""
+  },
+  "app/Database/Migrations/2026-12-02-120000_CreateAgendarisStockReceipts.php": {
+    "mtime": 1796176215.131039,
+    "seen": 1796176458.0884805,
+    "ast_hash": "e3f782eb7bb05ca79ead7a42f5c7e168",
+    "semantic_hash": ""
+  },
+  "tests/agendaris/stock_receipt.php": {
+    "mtime": 1796176370.3884249,
+    "seen": 1796176458.4339008,
+    "ast_hash": "b755f4ce0acb557870c44919905ab63d",
+    "semantic_hash": ""
+  },
+  "app/Database/Migrations/2026-12-02-130000_CreateAgendarisAtkStockReceipts.php": {
+    "mtime": 1796176637.3510997,
+    "seen": 1796176781.633166,
+    "ast_hash": "cda12b7a534ba5e3639fd14accfad3ea",
+    "semantic_hash": ""
+  },
+  "tests/agendaris/atk_stock_receipt.php": {
+    "mtime": 1796176703.8533676,
+    "seen": 1796176781.8744428,
+    "ast_hash": "f9acf9f14ba527738d2ab3e66ade10af",
+    "semantic_hash": ""
+  },
+  "tests/agendaris/stock_returns.php": {
+    "mtime": 1796178027.5828445,
+    "seen": 1796178071.2957633,
+    "ast_hash": "4b4cad52928b6c933b0497d21dce3c41",
     "semantic_hash": ""
   }
 }

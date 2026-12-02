@@ -2,16 +2,17 @@
 <?= $this->section('content') ?>
 
 <style>
+    #souvenirOpening:disabled { background: #f0f3f7; color: #61738a; cursor: not-allowed; opacity: 1; }
     .souvenir-inventaris-table { min-width: 980px; }
     .souvenir-inventaris-table th:nth-child(1) { width: 18%; }
     .souvenir-inventaris-table th:nth-child(2) { width: 12%; }
-    .souvenir-inventaris-table th:nth-child(3), .souvenir-inventaris-table th:nth-child(4), .souvenir-inventaris-table th:nth-child(5) { width: 11%; }
-    .souvenir-inventaris-table th:nth-child(6) { width: 23%; }
-    .souvenir-inventaris-table th:nth-child(7) { width: 14%; }
+    .souvenir-inventaris-table th:nth-child(3), .souvenir-inventaris-table th:nth-child(4) { width: 14%; }
+    .souvenir-inventaris-table th:nth-child(5) { width: 28%; }
+    .souvenir-inventaris-table th:nth-child(6) { width: 14%; }
     .souvenir-inventaris-table td { color: #303b4a; text-align: left; }
     .souvenir-inventaris-table td:first-child strong { color: #111827; }
-    .souvenir-inventaris-table td:nth-child(3), .souvenir-inventaris-table td:nth-child(4), .souvenir-inventaris-table td:nth-child(5) { font-variant-numeric: tabular-nums; text-align: left; }
-    .souvenir-inventaris-table td:nth-child(6) { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .souvenir-inventaris-table td:nth-child(3), .souvenir-inventaris-table td:nth-child(4) { font-variant-numeric: tabular-nums; text-align: left; }
+    .souvenir-inventaris-table td:nth-child(5) { white-space: pre-wrap; overflow-wrap: anywhere; }
     .souvenir-stock-with-unit { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
     .souvenir-stock-value { width: 32px; color: inherit; font-size: inherit; font-weight: 400; font-variant-numeric: tabular-nums; line-height: 1; text-align: right; }
     .souvenir-stock-unit { color: var(--system-electric-blue, #0878e8); font-size: 9px; font-weight: 700; line-height: 1; }
@@ -95,6 +96,7 @@ $loanState = is_array($loanState ?? null) ? $loanState : null;
 $loanListOpen = (bool) ($loanListOpen ?? false);
 $inventoryReturnState = is_array($inventoryReturnState ?? null) ? $inventoryReturnState : null;
 $inventoryReturnListOpen = (bool) ($inventoryReturnListOpen ?? false);
+$stockReceiptItems = is_array($stockReceiptItems ?? null) ? $stockReceiptItems : [];
 $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE;
 ?>
 
@@ -134,7 +136,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
             <a class="btn btn-ghost" href="<?= site_url('agendaris/souvenir-inventaris') ?>">Reset</a>
             <details class="lr-action-menu lr-filter-menu">
                 <summary class="lr-filter-menu-trigger" aria-label="Menu tindakan Souvenir dan Inventaris" title="Menu tindakan"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.4"></rect><rect x="14" y="3" width="7" height="7" rx="1.4"></rect><rect x="3" y="14" width="7" height="7" rx="1.4"></rect><rect x="14" y="14" width="7" height="7" rx="1.4"></rect></svg></summary>
-                <div class="lr-action-menu-popover" role="menu" aria-label="Menu Souvenir dan Inventaris"><button type="button" role="menuitem" class="lr-action-menu-item" data-souvenir-create>Tambah Item</button><button type="button" role="menuitem" class="lr-action-menu-item" data-souvenir-pickup-open>Pengambilan Souvenir</button><button type="button" role="menuitem" class="lr-action-menu-item" data-souvenir-return-open>Pengembalian Souvenir (Sisa)</button><button type="button" role="menuitem" class="lr-action-menu-item" data-inventory-loan-open>Peminjaman Inventaris</button><button type="button" role="menuitem" class="lr-action-menu-item" data-inventory-return-open>Pengembalian Inventaris</button></div>
+                <div class="lr-action-menu-popover" role="menu" aria-label="Menu Souvenir dan Inventaris"><button type="button" role="menuitem" class="lr-action-menu-item" data-stock-receipt-open>Barang Masuk</button><button type="button" role="menuitem" class="lr-action-menu-item" data-souvenir-create>Tambah Item</button><button type="button" role="menuitem" class="lr-action-menu-item" data-souvenir-pickup-open>Pengambilan Souvenir</button><button type="button" role="menuitem" class="lr-action-menu-item" data-souvenir-return-open>Pengembalian Souvenir (Sisa)</button><button type="button" role="menuitem" class="lr-action-menu-item" data-inventory-loan-open>Peminjaman Inventaris</button><button type="button" role="menuitem" class="lr-action-menu-item" data-inventory-return-open>Pengembalian Inventaris</button></div>
             </details>
         </div>
     </form>
@@ -143,16 +145,15 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
 <section class="panel register-panel">
     <div class="table-wrap" role="region" aria-label="Tabel souvenir dan inventaris" tabindex="0">
         <table class="souvenir-inventaris-table">
-            <thead><tr><th scope="col">Nama Item</th><th scope="col">Jenis</th><th scope="col">Persediaan Awal</th><th scope="col">Persediaan Akhir</th><th scope="col">Terpakai</th><th scope="col">Keterangan</th><th scope="col">Aksi</th></tr></thead>
+            <thead><tr><th scope="col">Nama Item</th><th scope="col">Jenis</th><th scope="col">Stok Tersedia</th><th scope="col">Terpakai / Dipinjam</th><th scope="col">Keterangan</th><th scope="col">Aksi</th></tr></thead>
             <tbody>
             <?php if ($items === []): ?>
-                <tr><td colspan="7"><div class="empty-state"><span aria-hidden="true">▤</span><strong>Data belum tersedia</strong><p>Tambahkan item souvenir atau inventaris untuk memulai pencatatan.</p></div></td></tr>
+                <tr><td colspan="6"><div class="empty-state"><span aria-hidden="true">▤</span><strong>Data belum tersedia</strong><p>Tambahkan item souvenir atau inventaris untuk memulai pencatatan.</p></div></td></tr>
             <?php else: foreach ($items as $item): ?>
                 <tr data-souvenir-record="<?= esc(json_encode($item, $jsonFlags), 'attr') ?>">
                     <?php $unitLabel = $units[$item['satuan'] ?? 'pcs'] ?? ucfirst((string) ($item['satuan'] ?? 'pcs')); ?>
                     <td><strong><?= esc($item['nama_item']) ?></strong></td>
                     <td><?= esc($item['jenis'] ?? 'Souvenir') ?></td>
-                    <td><span class="souvenir-stock-with-unit"><span class="souvenir-stock-value"><?= number_format((int) $item['persediaan_awal'], 0, ',', '.') ?></span><span class="souvenir-stock-unit"><?= esc($unitLabel) ?></span></span></td>
                     <td><span class="souvenir-stock-with-unit"><span class="souvenir-stock-value"><?= number_format((int) $item['persediaan_akhir'], 0, ',', '.') ?></span><span class="souvenir-stock-unit"><?= esc($unitLabel) ?></span></span></td>
                     <td><span class="souvenir-stock-with-unit"><span class="souvenir-stock-value"><?= number_format((int) $item['terpakai'], 0, ',', '.') ?></span><span class="souvenir-stock-unit"><?= esc($unitLabel) ?></span></span></td>
                     <td><?= $item['keterangan'] === null || $item['keterangan'] === '' ? '—' : esc($item['keterangan']) ?></td>
@@ -171,6 +172,22 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     </div>
 </section>
 
+<div class="input-modal" id="souvenirStockReceiptModal" hidden aria-hidden="true">
+    <div class="modal-backdrop" aria-hidden="true"></div>
+    <section class="modal-dialog souvenir-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="stockReceiptTitle">
+        <header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">＋</span><div><p>AGENDARIS / SOUVENIR DAN INVENTARIS</p><h2 id="stockReceiptTitle">Barang Masuk</h2></div></div><button type="button" class="modal-close" data-stock-receipt-close aria-label="Tutup barang masuk">×</button></header>
+        <form method="post" action="<?= site_url('agendaris/souvenir-inventaris/barang-masuk') ?>">
+            <?= csrf_field() ?>
+            <div class="modal-body"><div class="modal-form-grid">
+                <div class="form-group modal-span-2"><label for="stockReceiptItem">Item <span class="required">*</span></label><select id="stockReceiptItem" name="item_id" required data-select-searchable><option value="">Pilih item</option><?php foreach ($stockReceiptItems as $stockItem): ?><option value="<?= (int) $stockItem['id'] ?>"><?= esc($stockItem['nama_item']) ?> — <?= esc($stockItem['jenis']) ?> · tersedia <?= number_format((int) $stockItem['persediaan_akhir'], 0, ',', '.') ?> <?= esc($units[$stockItem['satuan']] ?? $stockItem['satuan']) ?></option><?php endforeach ?></select></div>
+                <div class="form-group"><label for="stockReceiptQuantity">Jumlah masuk <span class="required">*</span></label><input id="stockReceiptQuantity" type="number" name="jumlah" min="1" max="2147483647" required></div>
+                <div class="form-group"><label for="stockReceiptDate">Tanggal masuk <span class="required">*</span></label><input id="stockReceiptDate" type="date" name="tanggal_masuk" value="<?= date('Y-m-d') ?>" required></div>
+            </div><p>Jumlah masuk menambah stok tersedia; jumlah terpakai tetap.</p></div>
+            <footer class="modal-footer"><button type="button" class="btn btn-ghost" data-stock-receipt-close>Batal</button><button type="submit" class="btn btn-primary">Simpan Barang Masuk</button></footer>
+        </form>
+    </section>
+</div>
+
 <div class="input-modal" id="souvenirFormModal" hidden aria-hidden="true">
     <div class="modal-backdrop" aria-hidden="true"></div>
     <section class="modal-dialog souvenir-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="souvenirFormTitle">
@@ -183,7 +200,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
                     <div class="form-group"><label for="souvenirItemJenis">Jenis <span class="required">*</span></label><select id="souvenirItemJenis" name="jenis" required><option value="Souvenir">Souvenir</option><option value="Inventaris">Inventaris</option></select></div>
                     <div class="form-group"><label for="souvenirName">Nama Item <span class="required">*</span></label><input id="souvenirName" name="nama_item" maxlength="150" required placeholder="Contoh: Mug logo perusahaan"></div>
                     <div class="form-group"><label for="souvenirUnit">Satuan <span class="required">*</span></label><select id="souvenirUnit" name="satuan" required><?php foreach ($units as $value => $label): ?><option value="<?= esc($value, 'attr') ?>"><?= esc($label) ?></option><?php endforeach ?></select></div>
-                    <div class="form-group"><label for="souvenirOpening">Persediaan Awal <span class="required">*</span></label><input id="souvenirOpening" type="number" name="persediaan_awal" min="0" max="2147483647" required value="0"></div>
+                    <div class="form-group"><label for="souvenirOpening"><span id="souvenirOpeningLabel">Persediaan Awal</span> <span class="required">*</span></label><input id="souvenirOpening" type="number" name="persediaan_awal" min="0" max="2147483647" required value="0"><small id="souvenirStockEditHint" hidden>Untuk menambah stok, gunakan menu Barang Masuk.</small></div>
                     <div class="form-group modal-span-2"><label for="souvenirNotes">Keterangan</label><textarea id="souvenirNotes" name="keterangan" rows="4" maxlength="2000" placeholder="Catatan penggunaan atau kondisi persediaan"></textarea></div>
                 </div>
             </div>
@@ -196,7 +213,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     <div class="modal-backdrop" aria-hidden="true"></div>
     <section class="modal-dialog souvenir-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="souvenirDetailTitle">
         <header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">▤</span><div><p>AGENDARIS / SOUVENIR DAN INVENTARIS</p><h2 id="souvenirDetailTitle">Detail Item</h2></div></div><button type="button" class="modal-close" data-souvenir-close aria-label="Tutup detail">×</button></header>
-        <div class="modal-body"><dl class="detail-list grid-two"><div><dt>Nama Item</dt><dd data-souvenir-detail="nama_item">—</dd></div><div><dt>Jenis</dt><dd data-souvenir-detail="jenis">—</dd></div><div><dt>Satuan</dt><dd data-souvenir-detail="satuan">—</dd></div><div><dt>Persediaan Awal</dt><dd data-souvenir-detail="persediaan_awal">—</dd></div><div><dt>Persediaan Akhir</dt><dd data-souvenir-detail="persediaan_akhir">—</dd></div><div><dt>Terpakai</dt><dd data-souvenir-detail="terpakai">—</dd></div><div class="detail-span-full"><dt>Keterangan</dt><dd data-souvenir-detail="keterangan">—</dd></div></dl></div>
+        <div class="modal-body"><dl class="detail-list grid-two"><div><dt>Nama Item</dt><dd data-souvenir-detail="nama_item">—</dd></div><div><dt>Jenis</dt><dd data-souvenir-detail="jenis">—</dd></div><div><dt>Satuan</dt><dd data-souvenir-detail="satuan">—</dd></div><div><dt>Stok Tersedia</dt><dd data-souvenir-detail="persediaan_akhir">—</dd></div><div><dt>Terpakai / Dipinjam</dt><dd data-souvenir-detail="terpakai">—</dd></div><div class="detail-span-full"><dt>Keterangan</dt><dd data-souvenir-detail="keterangan">—</dd></div></dl></div>
         <footer class="modal-footer"><button type="button" class="btn btn-ghost" data-souvenir-close>Tutup</button><button type="button" class="btn btn-primary" id="souvenirDetailEdit">Ubah Item</button></footer>
     </section>
 </div>
@@ -293,7 +310,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     ['key' => 'inventory-return', 'title' => 'Pengembalian Inventaris', 'verb' => 'Pengembalian', 'name' => 'nama_pengembali', 'date' => 'tanggal_pengembalian', 'quantity' => 'jumlah_dikembalikan', 'records' => $inventoryReturnRecords, 'action' => 'pengembalian-inventaris', 'itemKey' => 'return_items', 'proof' => 'pengembalian-inventaris'],
 ] as $movement): ?>
 <div class="input-modal" id="<?= $movement['key'] ?>Modal" hidden aria-hidden="true"><div class="modal-backdrop" aria-hidden="true"></div><section class="modal-dialog souvenir-pickup-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="<?= $movement['key'] ?>Title"><header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">↗</span><div><p>AGENDARIS / SOUVENIR DAN INVENTARIS</p><h2 id="<?= $movement['key'] ?>Title"><?= esc($movement['title']) ?></h2></div></div><button type="button" class="modal-close" data-<?= $movement['key'] ?>-close aria-label="Tutup <?= esc(strtolower($movement['title']), 'attr') ?>">×</button></header><div class="modal-body"><div class="souvenir-pickup-toolbar"><button type="button" class="btn btn-primary" data-<?= $movement['key'] ?>-create>＋ Buat <?= esc($movement['verb']) ?></button></div><div class="table-responsive"><table class="souvenir-pickup-table"><thead><tr><th>Nama</th><th>Divisi / Bagian</th><th>Nama Item</th><th><?= $movement['verb'] === 'Peminjaman' ? 'Tgl Peminjaman' : 'Tgl Pengembalian' ?></th><th>Aksi</th></tr></thead><tbody><?php if ($movement['records'] === []): ?><tr><td colspan="5"><div class="empty-state"><span aria-hidden="true">▤</span><strong>Belum ada <?= esc(strtolower($movement['title'])) ?></strong><p>Buat data untuk mencatat pergerakan stok inventaris.</p></div></td></tr><?php else: foreach ($movement['records'] as $record): ?><tr><td><?= esc($record[$movement['name']]) ?></td><td><?= esc($record['divisi_bagian']) ?></td><td><?= esc($record['nama_item']) ?></td><td><?= esc(date('d/m/Y', strtotime($record[$movement['date']]))) ?></td><td><div class="action-buttons"><button type="button" class="icon-btn" data-<?= $movement['key'] ?>-view="<?= (int) $record['id'] ?>" title="Lihat" aria-label="Lihat"><?= view('components/table_action_icon', ['icon' => 'view']) ?></button><button type="button" class="icon-btn" data-<?= $movement['key'] ?>-edit="<?= (int) $record['id'] ?>" title="Ubah" aria-label="Ubah"><?= view('components/table_action_icon', ['icon' => 'edit']) ?></button><a class="icon-btn" href="<?= site_url('agendaris/souvenir-inventaris/' . $movement['proof'] . '/' . (int) $record['id'] . '/bukti') ?>" title="Unduh bukti" aria-label="Unduh bukti"><?= view('components/table_action_icon', ['icon' => 'download']) ?></a><button type="button" class="icon-btn icon-btn-delete" data-<?= $movement['key'] ?>-delete="<?= (int) $record['id'] ?>" data-<?= $movement['key'] ?>-delete-label="<?= esc($record[$movement['name']], 'attr') ?>" title="Hapus" aria-label="Hapus"><?= view('components/table_action_icon', ['icon' => 'delete']) ?></button></div></td></tr><?php endforeach; endif ?></tbody></table></div></div><footer class="modal-footer"><button type="button" class="btn btn-ghost" data-<?= $movement['key'] ?>-close>Tutup</button></footer></section></div>
-<div class="input-modal" id="<?= $movement['key'] ?>FormModal" hidden aria-hidden="true"><div class="modal-backdrop" aria-hidden="true"></div><section class="modal-dialog souvenir-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="<?= $movement['key'] ?>FormTitle"><header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">✎</span><div><p><?= strtoupper(esc($movement['title'])) ?></p><h2 id="<?= $movement['key'] ?>FormTitle">Buat <?= esc($movement['verb']) ?></h2></div></div><button type="button" class="modal-close" data-<?= $movement['key'] ?>-child-close aria-label="Tutup formulir">×</button></header><form method="post" action="<?= site_url('agendaris/souvenir-inventaris/' . $movement['action']) ?>" id="<?= $movement['key'] ?>Form"><?= csrf_field() ?><div class="modal-body"><div class="modal-alert" id="<?= $movement['key'] ?>FormErrors" role="alert" hidden></div><div class="modal-form-grid souvenir-pickup-form-grid"><div class="form-group"><label>Nama <span class="required">*</span></label><input name="<?= $movement['name'] ?>" maxlength="150" required placeholder="Nama <?= $movement['verb'] === 'Peminjaman' ? 'peminjam' : 'pengembali' ?> inventaris"></div><div class="form-group"><label>Divisi / Bagian <span class="required">*</span></label><input name="divisi_bagian" maxlength="150" required placeholder="Contoh: Divisi Umum"></div><div class="form-group"><label><?= $movement['verb'] === 'Peminjaman' ? 'Tgl Peminjaman' : 'Tgl Pengembalian' ?> <span class="required">*</span></label><input type="date" name="<?= $movement['date'] ?>" required value="<?= date('Y-m-d') ?>"></div><div class="form-group"><label>Keperluan / Kegiatan <span class="required">*</span></label><input name="keperluan_kegiatan" maxlength="500" required placeholder="Contoh: Kegiatan sosialisasi"></div><div class="form-group modal-span-2"><label>Catatan <span class="optional">(opsional)</span></label><input name="keterangan" maxlength="500" placeholder="Tambahkan catatan bila diperlukan"></div><div class="form-group modal-span-2"><label>Nama Item dan Jumlah <?= $movement['verb'] === 'Peminjaman' ? 'Dipinjam' : 'Dikembalikan' ?> <span class="required">*</span></label><div class="souvenir-pickup-item-list" data-<?= $movement['key'] ?>-item-list><div class="souvenir-pickup-item-row"><select name="inventaris_ids[]" required data-<?= $movement['key'] ?>-item><option value="">Pilih item inventaris</option><?php foreach ($inventoryItems as $item): ?><?php $inventoryUnit = $units[$item['satuan'] ?? 'unit'] ?? ucfirst((string) ($item['satuan'] ?? 'unit')); $inventoryStock = max(0, (int) ($item['persediaan_akhir'] ?? 0)); ?><option value="<?= (int) $item['id'] ?>" data-unit="<?= esc($inventoryUnit, 'attr') ?>" data-stock="<?= $inventoryStock ?>"><?= esc($item['nama_item']) ?> — tersedia <?= number_format($inventoryStock, 0, ',', '.') ?> <?= esc($inventoryUnit) ?></option><?php endforeach ?></select><div class="souvenir-pickup-quantity"><input type="number" name="<?= $movement['quantity'] ?>[]" min="1" max="2147483647" required value="1" data-<?= $movement['key'] ?>-quantity><span class="souvenir-pickup-unit" data-<?= $movement['key'] ?>-unit hidden>Satuan</span></div><button type="button" class="icon-btn icon-btn-delete souvenir-pickup-remove-item" data-<?= $movement['key'] ?>-remove-item title="Hapus item" aria-label="Hapus item" hidden><?= view('components/table_action_icon', ['icon' => 'delete']) ?></button></div></div><button type="button" class="btn btn-ghost souvenir-pickup-add-item" data-<?= $movement['key'] ?>-add-item>＋ Tambah Item</button></div></div></div><footer class="modal-footer"><button type="button" class="btn btn-ghost" data-<?= $movement['key'] ?>-child-close>Batal</button><button type="submit" class="btn btn-primary" data-<?= $movement['key'] ?>-submit>Simpan <?= esc($movement['verb']) ?></button></footer></form></section></div>
+<div class="input-modal" id="<?= $movement['key'] ?>FormModal" hidden aria-hidden="true"><div class="modal-backdrop" aria-hidden="true"></div><section class="modal-dialog souvenir-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="<?= $movement['key'] ?>FormTitle"><header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">✎</span><div><p><?= strtoupper(esc($movement['title'])) ?></p><h2 id="<?= $movement['key'] ?>FormTitle">Buat <?= esc($movement['verb']) ?></h2></div></div><button type="button" class="modal-close" data-<?= $movement['key'] ?>-child-close aria-label="Tutup formulir">×</button></header><form method="post" action="<?= site_url('agendaris/souvenir-inventaris/' . $movement['action']) ?>" id="<?= $movement['key'] ?>Form"><?= csrf_field() ?><div class="modal-body"><div class="modal-alert" id="<?= $movement['key'] ?>FormErrors" role="alert" hidden></div><div class="modal-form-grid souvenir-pickup-form-grid"><div class="form-group"><label>Nama <span class="required">*</span></label><input name="<?= $movement['name'] ?>" maxlength="150" required placeholder="Nama <?= $movement['verb'] === 'Peminjaman' ? 'peminjam' : 'pengembali' ?> inventaris"></div><div class="form-group"><label>Divisi / Bagian <span class="required">*</span></label><input name="divisi_bagian" maxlength="150" required placeholder="Contoh: Divisi Umum"></div><div class="form-group"><label><?= $movement['verb'] === 'Peminjaman' ? 'Tgl Peminjaman' : 'Tgl Pengembalian' ?> <span class="required">*</span></label><input type="date" name="<?= $movement['date'] ?>" required value="<?= date('Y-m-d') ?>"></div><div class="form-group"><label>Keperluan / Kegiatan <span class="required">*</span></label><input name="keperluan_kegiatan" maxlength="500" required placeholder="Contoh: Kegiatan sosialisasi"></div><div class="form-group modal-span-2"><label>Catatan <span class="optional">(opsional)</span></label><input name="keterangan" maxlength="500" placeholder="Tambahkan catatan bila diperlukan"></div><div class="form-group modal-span-2"><label>Nama Item dan Jumlah <?= $movement['verb'] === 'Peminjaman' ? 'Dipinjam' : 'Dikembalikan' ?> <span class="required">*</span></label><div class="souvenir-pickup-item-list" data-<?= $movement['key'] ?>-item-list><div class="souvenir-pickup-item-row"><select name="inventaris_ids[]" required data-<?= $movement['key'] ?>-item><option value="">Pilih item inventaris</option><?php foreach ($inventoryItems as $item): ?><?php $inventoryUnit = $units[$item['satuan'] ?? 'unit'] ?? ucfirst((string) ($item['satuan'] ?? 'unit')); $inventoryStock = max(0, (int) ($item['persediaan_akhir'] ?? 0)); ?><option value="<?= (int) $item['id'] ?>" data-unit="<?= esc($inventoryUnit, 'attr') ?>" data-stock="<?= $inventoryStock ?>" data-used="<?= max(0, (int) ($item['terpakai'] ?? 0)) ?>"><?= esc($item['nama_item']) ?> — tersedia <?= number_format($inventoryStock, 0, ',', '.') ?> <?= esc($inventoryUnit) ?></option><?php endforeach ?></select><div class="souvenir-pickup-quantity"><input type="number" name="<?= $movement['quantity'] ?>[]" min="1" max="2147483647" required value="1" data-<?= $movement['key'] ?>-quantity><span class="souvenir-pickup-unit" data-<?= $movement['key'] ?>-unit hidden>Satuan</span></div><button type="button" class="icon-btn icon-btn-delete souvenir-pickup-remove-item" data-<?= $movement['key'] ?>-remove-item title="Hapus item" aria-label="Hapus item" hidden><?= view('components/table_action_icon', ['icon' => 'delete']) ?></button></div></div><button type="button" class="btn btn-ghost souvenir-pickup-add-item" data-<?= $movement['key'] ?>-add-item>＋ Tambah Item</button></div></div></div><footer class="modal-footer"><button type="button" class="btn btn-ghost" data-<?= $movement['key'] ?>-child-close>Batal</button><button type="submit" class="btn btn-primary" data-<?= $movement['key'] ?>-submit>Simpan <?= esc($movement['verb']) ?></button></footer></form></section></div>
 <div class="input-modal" id="<?= $movement['key'] ?>DetailModal" hidden aria-hidden="true"><div class="modal-backdrop" aria-hidden="true"></div><section class="modal-dialog souvenir-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="<?= $movement['key'] ?>DetailTitle"><header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">▤</span><div><p><?= strtoupper(esc($movement['title'])) ?></p><h2 id="<?= $movement['key'] ?>DetailTitle">Detail <?= esc($movement['verb']) ?></h2></div></div><button type="button" class="modal-close" data-<?= $movement['key'] ?>-child-close aria-label="Tutup detail">×</button></header><div class="modal-body"><dl class="detail-list grid-two"><div><dt>Nama</dt><dd data-<?= $movement['key'] ?>-detail="<?= $movement['name'] ?>">—</dd></div><div><dt>Divisi / Bagian</dt><dd data-<?= $movement['key'] ?>-detail="divisi_bagian">—</dd></div><div><dt><?= $movement['verb'] === 'Peminjaman' ? 'Tgl Peminjaman' : 'Tgl Pengembalian' ?></dt><dd data-<?= $movement['key'] ?>-detail="<?= $movement['date'] ?>">—</dd></div><div><dt>Keperluan / Kegiatan</dt><dd data-<?= $movement['key'] ?>-detail="keperluan_kegiatan">—</dd></div><div class="full-detail"><dt>Catatan</dt><dd data-<?= $movement['key'] ?>-detail="keterangan">—</dd></div><div class="full-detail"><dt>Nama Item</dt><dd data-<?= $movement['key'] ?>-detail="nama_item">—</dd></div></dl></div><footer class="modal-footer"><button type="button" class="btn btn-ghost" data-<?= $movement['key'] ?>-child-close>Tutup</button><button type="button" class="btn btn-primary" data-<?= $movement['key'] ?>-detail-edit>Ubah <?= esc($movement['verb']) ?></button></footer></section></div>
 <div class="input-modal" id="<?= $movement['key'] ?>DeleteModal" hidden aria-hidden="true"><button type="button" class="modal-backdrop" data-<?= $movement['key'] ?>-delete-close aria-label="Batal hapus"></button><section class="modal-dialog delete-modal-dialog" role="alertdialog" aria-modal="true"><div class="delete-modal-body"><span class="delete-warning-icon" aria-hidden="true">!</span><h2>Hapus <?= esc($movement['verb']) ?>?</h2><p>Data oleh <strong data-<?= $movement['key'] ?>-delete-label>ini</strong> akan dihapus dan stok inventaris diperbarui.</p></div><form method="post" action="" data-<?= $movement['key'] ?>-delete-form class="delete-modal-actions"><?= csrf_field() ?><button type="button" class="btn btn-ghost" data-<?= $movement['key'] ?>-delete-close>Batal</button><button type="submit" class="btn btn-delete">Ya, hapus</button></form></section></div>
 <?php endforeach ?>
@@ -357,11 +374,12 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
         });
         return totals;
     };
-    const inventoryReturnQuantityErrors = ({ itemList, itemSelector, quantitySelector, takenRecords, takenItemKey, takenQuantityKey, returnedRecords, returnedItemKey, returnedQuantityKey, itemIdKey, editingId = null }) => {
-        const taken = itemQuantityTotals(takenRecords, takenItemKey, itemIdKey, takenQuantityKey);
-        const returned = itemQuantityTotals(returnedRecords, returnedItemKey, itemIdKey, returnedQuantityKey, editingId);
+    const inventoryReturnQuantityErrors = ({ itemList, itemSelector, quantitySelector, returnedRecords, returnedItemKey, returnedQuantityKey, itemIdKey, editingId = null }) => {
+        const editedRecord = editingId === null ? null : returnedRecords?.[editingId];
+        const previous = itemQuantityTotals(editedRecord ? [editedRecord] : [], returnedItemKey, itemIdKey, returnedQuantityKey);
         const submitted = {};
         const labels = {};
+        const currentUsed = {};
         itemList?.querySelectorAll('.souvenir-pickup-item-row, .souvenir-return-item-row').forEach((row) => {
             const select = row.querySelector(itemSelector);
             const quantity = Number(row.querySelector(quantitySelector)?.value || 0);
@@ -369,10 +387,11 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
             if (!id || !Number.isFinite(quantity) || quantity <= 0) return;
             submitted[id] = (submitted[id] || 0) + quantity;
             labels[id] = select.options[select.selectedIndex]?.textContent?.split('—')[0]?.trim() || 'Item';
+            currentUsed[id] = Number(select.options[select.selectedIndex]?.dataset.used || 0);
         });
         return Object.entries(submitted).flatMap(([id, quantity]) => {
-            const available = Math.max(0, (taken[id] || 0) - (returned[id] || 0));
-            return quantity > available ? [`Jumlah pengembalian ${labels[id]} melebihi jumlah yang pernah dipinjam. Maksimal yang dapat dikembalikan: ${number.format(available)}.`] : [];
+            const available = Math.max(0, (currentUsed[id] || 0) + (previous[id] || 0));
+            return quantity > available ? [`Jumlah pengembalian ${labels[id]} melebihi jumlah yang dipinjam. Maksimal yang dapat dikembalikan: ${number.format(available)}.`] : [];
         });
     };
     let lastTrigger = null;
@@ -399,6 +418,9 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     };
     const openForm = (id = null, values = {}, errors = []) => {
         form.reset();
+        form.elements.namedItem('persediaan_awal').disabled = id !== null;
+        document.getElementById('souvenirOpeningLabel').textContent = id === null ? 'Persediaan Awal' : 'Total Persediaan';
+        document.getElementById('souvenirStockEditHint').hidden = id === null;
         form.action = id === null ? baseUrl : baseUrl + '/' + encodeURIComponent(id);
         document.getElementById('souvenirFormTitle').textContent = id === null ? 'Tambah Item' : 'Ubah Item';
         document.getElementById('souvenirFormSubmit').textContent = id === null ? 'Simpan Item' : 'Simpan Perubahan';
@@ -514,9 +536,6 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
                 itemList,
                 itemSelector: select('item'),
                 quantitySelector: select('quantity'),
-                takenRecords: config.takenRecords,
-                takenItemKey: config.takenItemKey,
-                takenQuantityKey: config.takenQuantityKey,
                 returnedRecords: config.records,
                 returnedItemKey: config.returnedItemKey,
                 returnedQuantityKey: config.returnedQuantityKey,
@@ -587,6 +606,11 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     document.querySelector('[data-souvenir-create]')?.addEventListener('click', (event) => {
         const menu = event.currentTarget.closest('details'); lastTrigger = menu?.querySelector('summary') || event.currentTarget; menu?.removeAttribute('open'); openForm();
     });
+    const stockReceiptModal = document.getElementById('souvenirStockReceiptModal');
+    document.querySelector('[data-stock-receipt-open]')?.addEventListener('click', (event) => {
+        const menu = event.currentTarget.closest('details'); lastTrigger = menu?.querySelector('summary') || event.currentTarget; menu?.removeAttribute('open'); open(stockReceiptModal);
+    });
+    document.querySelectorAll('[data-stock-receipt-close]').forEach((button) => button.addEventListener('click', () => close(stockReceiptModal)));
     document.querySelector('[data-souvenir-pickup-open]')?.addEventListener('click', (event) => {
         const menu = event.currentTarget.closest('details'); lastTrigger = menu?.querySelector('summary') || event.currentTarget; menu?.removeAttribute('open'); open(pickupModal);
     });

@@ -416,49 +416,6 @@ $formatDate = static fn(?string $value): string => $value ? date('d-m-Y', strtot
         actionMenus.forEach((menu) => menu.querySelectorAll('[role="menuitem"]').forEach((item) => item.addEventListener('click', () => {
             menu.open = false;
         })));
-        let tableIsLoading = false;
-        const loadTable = async (url, pushHistory = true) => {
-            const currentTable = document.getElementById('magangTableArea');
-            if (!currentTable || tableIsLoading) return;
-            tableIsLoading = true;
-            currentTable.classList.add('is-loading');
-            currentTable.setAttribute('aria-busy', 'true');
-            try {
-                const response = await fetch(url, {
-                    credentials: 'same-origin',
-                    cache: 'no-store',
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                });
-                if (!response.ok) throw new Error('Data magang tidak dapat dimuat.');
-                const documentResponse = new DOMParser().parseFromString(await response.text(), 'text/html');
-                const replacement = documentResponse.getElementById('magangTableArea');
-                if (!replacement) throw new Error('Tabel data magang tidak ditemukan.');
-                currentTable.replaceWith(replacement);
-                if (pushHistory) window.history.pushState({ magangTable: true }, '', url);
-            } finally {
-                tableIsLoading = false;
-                document.getElementById('magangTableArea')?.classList.remove('is-loading');
-                document.getElementById('magangTableArea')?.removeAttribute('aria-busy');
-            }
-        };
-        document.addEventListener('click', (event) => {
-            const link = event.target.closest('#magangTableArea .pagination a');
-            if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            loadTable(link.href).catch(() => window.location.assign(link.href));
-        });
-        document.addEventListener('change', (event) => {
-            const select = event.target.closest('#magangTableArea .table-length-form select[name="per_page"]');
-            if (!select) return;
-            const lengthForm = select.form;
-            const url = new URL(lengthForm.action, window.location.href);
-            new FormData(lengthForm).forEach((value, name) => url.searchParams.set(name, String(value)));
-            url.searchParams.delete('page_data_magang');
-            loadTable(url.toString()).catch(() => lengthForm.submit());
-        });
-        window.addEventListener('popstate', () => {
-            loadTable(window.location.href, false).catch(() => window.location.reload());
-        });
         document.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape') return;
             actionMenus.forEach((menu) => {

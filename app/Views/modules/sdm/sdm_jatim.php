@@ -281,46 +281,6 @@ $exportDefaultYear = (int) ($exportDefaultPeriod?->format('Y') ?? $uploadYear);
 
 <script>
     (() => {
-        const cardSelector = '#attendanceTableArea';
-        let pendingRequest = null;
-
-        const replaceTableCard = async (url, updateHistory = true) => {
-            const currentCard = document.querySelector(cardSelector);
-            if (!currentCard) {
-                window.location.assign(url);
-                return;
-            }
-
-            pendingRequest?.abort();
-            const request = new AbortController();
-            pendingRequest = request;
-            currentCard.classList.add('is-loading');
-
-            try {
-                const response = await fetch(url, {
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest'
-                    },
-                    signal: request.signal,
-                });
-                if (!response.ok) throw new Error('Attendance table request failed.');
-
-                const documentResponse = new DOMParser().parseFromString(await response.text(), 'text/html');
-                const nextCard = documentResponse.querySelector(cardSelector);
-                if (!nextCard) throw new Error('Attendance table card is unavailable.');
-
-                currentCard.replaceWith(nextCard);
-                if (updateHistory) history.pushState({
-                    attendanceTable: true
-                }, '', url);
-            } catch (error) {
-                if (error.name !== 'AbortError') window.location.assign(url);
-            } finally {
-                if (pendingRequest === request) pendingRequest = null;
-                currentCard.classList.remove('is-loading');
-            }
-        };
-
         document.addEventListener('click', (event) => {
             const toggle = event.target.closest('[data-attendance-staff-toggle]');
             if (toggle) {
@@ -332,25 +292,7 @@ $exportDefaultYear = (int) ($exportDefaultPeriod?->format('Y') ?? $uploadYear);
                 return;
             }
 
-            const link = event.target.closest(`${cardSelector} .pagination a`);
-            if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            replaceTableCard(link.href);
         });
-
-        document.addEventListener('change', (event) => {
-            const select = event.target.closest('[data-attendance-page-size]');
-            if (!select) return;
-            const form = select.form;
-            if (!form) return;
-            const url = new URL(form.action, window.location.href);
-            const query = new URLSearchParams(new FormData(form));
-            query.delete('halaman');
-            url.search = query.toString();
-            replaceTableCard(url.toString());
-        });
-
-        window.addEventListener('popstate', () => replaceTableCard(window.location.href, false));
     })();
 </script>
 

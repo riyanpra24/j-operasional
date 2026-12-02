@@ -24,6 +24,7 @@
     .atk-modal-dialog > form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
     .atk-modal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .atk-modal-grid .modal-span-2 { grid-column: 1 / -1; }
+    #atkStock:disabled { background: #f0f3f7; color: #61738a; cursor: not-allowed; opacity: 1; }
     .atk-proof-modal-dialog { width: min(900px, calc(100% - 32px)); }
     .atk-proof-table { min-width: 620px; }
     .atk-proof-table thead { background: var(--system-table-header-gradient) !important; }
@@ -68,6 +69,7 @@ $pickupMonths = [1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April', 5 
 $units = is_array($units ?? null) ? $units : ['Box', 'Pcs', 'Unit', 'Set', 'Rim', 'Pack', 'Buah', 'Lembar'];
 $pickupState = is_array($pickupState ?? null) ? $pickupState : null;
 $pickupListOpen = ($pickupListOpen ?? false) === true;
+$stockReceiptItems = is_array($stockReceiptItems ?? null) ? $stockReceiptItems : [];
 $popupRecords = [];
 foreach ($records as $record) $popupRecords[(int) $record['id']] = $record;
 $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE;
@@ -86,7 +88,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
         <input type="hidden" name="per_page" value="<?= (int) $filters['perPage'] ?>">
         <div class="form-group search-group"><label for="atkSearch">Cari ATK</label><div class="input-with-icon"><span aria-hidden="true">⌕</span><input id="atkSearch" type="search" name="q" maxlength="150" value="<?= esc($filters['q'], 'attr') ?>" placeholder="Cari nama barang, merek, atau keterangan"></div></div>
         <div class="form-group"><label for="atkStockFilter">Status stok</label><select id="atkStockFilter" name="stok"><option value="">Semua stok</option><option value="tersedia" <?= $filters['stok'] === 'tersedia' ? 'selected' : '' ?>>Masih tersedia</option><option value="habis" <?= $filters['stok'] === 'habis' ? 'selected' : '' ?>>Stok habis</option></select></div>
-        <div class="filter-actions"><button class="btn btn-secondary" type="submit">Filter</button><a class="btn btn-ghost" href="<?= site_url('agendaris/atk-kantor') ?>">Reset</a><details class="lr-action-menu lr-filter-menu"><summary class="lr-filter-menu-trigger" aria-label="Menu tindakan ATK Kantor" title="Menu tindakan"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.4"></rect><rect x="14" y="3" width="7" height="7" rx="1.4"></rect><rect x="3" y="14" width="7" height="7" rx="1.4"></rect><rect x="14" y="14" width="7" height="7" rx="1.4"></rect></svg></summary><div class="lr-action-menu-popover" role="menu" aria-label="Menu ATK Kantor"><button type="button" role="menuitem" class="lr-action-menu-item" data-atk-create>Tambah ATK</button><button type="button" role="menuitem" class="lr-action-menu-item" data-atk-pickup-menu-open>Pengambilan ATK</button><button type="button" role="menuitem" class="lr-action-menu-item" data-atk-proof-open>Bukti Pengambilan ATK</button></div></details></div>
+        <div class="filter-actions"><button class="btn btn-secondary" type="submit">Filter</button><a class="btn btn-ghost" href="<?= site_url('agendaris/atk-kantor') ?>">Reset</a><details class="lr-action-menu lr-filter-menu"><summary class="lr-filter-menu-trigger" aria-label="Menu tindakan ATK Kantor" title="Menu tindakan"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.4"></rect><rect x="14" y="3" width="7" height="7" rx="1.4"></rect><rect x="3" y="14" width="7" height="7" rx="1.4"></rect><rect x="14" y="14" width="7" height="7" rx="1.4"></rect></svg></summary><div class="lr-action-menu-popover" role="menu" aria-label="Menu ATK Kantor"><button type="button" role="menuitem" class="lr-action-menu-item" data-atk-stock-receipt-open>Barang Masuk ATK</button><button type="button" role="menuitem" class="lr-action-menu-item" data-atk-create>Tambah ATK</button><button type="button" role="menuitem" class="lr-action-menu-item" data-atk-pickup-menu-open>Pengambilan ATK</button><button type="button" role="menuitem" class="lr-action-menu-item" data-atk-proof-open>Bukti Pengambilan ATK</button></div></details></div>
     </form>
 </section>
 
@@ -97,7 +99,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
                 <tr>
                     <th scope="col">Nama Barang</th>
                     <th scope="col">Merek</th>
-                    <th scope="col">Stok Barang</th>
+                    <th scope="col">Stok Tersedia</th>
                     <th scope="col">Terpakai</th>
                     <th scope="col">Keterangan</th>
                     <th scope="col">Aksi</th>
@@ -161,6 +163,22 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     </section>
 </div>
 
+<div class="input-modal" id="atkStockReceiptModal" hidden aria-hidden="true">
+    <div class="modal-backdrop" aria-hidden="true"></div>
+    <section class="modal-dialog atk-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="atkStockReceiptTitle">
+        <header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">＋</span><div><p>AGENDARIS / ATK KANTOR</p><h2 id="atkStockReceiptTitle">Barang Masuk ATK</h2></div></div><button type="button" class="modal-close" data-atk-stock-receipt-close aria-label="Tutup barang masuk">×</button></header>
+        <form method="post" action="<?= site_url('agendaris/atk-kantor/barang-masuk') ?>">
+            <?= csrf_field() ?>
+            <div class="modal-body"><div class="modal-form-grid atk-modal-grid">
+                <div class="form-group modal-span-2"><label for="atkStockReceiptItem">Barang ATK <span class="required">*</span></label><select id="atkStockReceiptItem" name="atk_id" required data-select-searchable><option value="">Pilih barang ATK</option><?php foreach ($stockReceiptItems as $stockItem): ?><option value="<?= (int) $stockItem['id'] ?>"><?= esc($stockItem['nama_barang']) ?> — tersedia <?= number_format((int) $stockItem['stok_barang'], 0, ',', '.') ?> <?= esc($stockItem['satuan'] ?? 'Pcs') ?></option><?php endforeach ?></select></div>
+                <div class="form-group"><label for="atkStockReceiptQuantity">Jumlah masuk <span class="required">*</span></label><input id="atkStockReceiptQuantity" type="number" name="jumlah_masuk" min="1" max="2147483647" required></div>
+                <div class="form-group"><label for="atkStockReceiptDate">Tanggal masuk <span class="required">*</span></label><input id="atkStockReceiptDate" type="date" name="tanggal_masuk" value="<?= date('Y-m-d') ?>" required></div>
+            </div><p>Jumlah masuk menambah stok barang; jumlah terpakai tetap.</p></div>
+            <footer class="modal-footer"><button type="button" class="btn btn-ghost" data-atk-stock-receipt-close>Batal</button><button type="submit" class="btn btn-primary">Simpan Barang Masuk</button></footer>
+        </form>
+    </section>
+</div>
+
 <div class="input-modal" id="atkFormModal" hidden aria-hidden="true">
     <div class="modal-backdrop" aria-hidden="true"></div>
     <section class="modal-dialog atk-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="atkFormTitle">
@@ -170,7 +188,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
             <div class="modal-body"><div class="modal-alert" id="atkFormErrors" role="alert" hidden></div><div class="modal-form-grid atk-modal-grid">
                 <div class="form-group"><label for="atkName">Nama Barang <span class="required">*</span></label><input id="atkName" name="nama_barang" maxlength="150" required placeholder="Contoh: Pulpen"></div>
                 <div class="form-group"><label for="atkBrand">Merek</label><input id="atkBrand" name="merek" maxlength="150" placeholder="Contoh: Standard"></div>
-                <div class="form-group"><label for="atkStock">Stok Barang <span class="required">*</span></label><input id="atkStock" type="number" name="stok_barang" min="0" max="2147483647" required value="0"></div>
+                <div class="form-group"><label for="atkStock">Stok Barang <span class="required">*</span></label><input id="atkStock" type="number" name="stok_barang" min="0" max="2147483647" required value="0"><small id="atkStockEditHint" hidden>Untuk menambah stok, gunakan menu Barang Masuk.</small></div>
                 <div class="form-group"><label for="atkUnit">Satuan <span class="required">*</span></label><select id="atkUnit" name="satuan" required><?php foreach ($units as $unit): ?><option value="<?= esc($unit, 'attr') ?>"><?= esc($unit) ?></option><?php endforeach ?></select></div>
                 <div class="form-group modal-span-2"><label for="atkNotes">Keterangan</label><textarea id="atkNotes" name="keterangan" rows="4" maxlength="2000" placeholder="Tambahkan keterangan bila diperlukan"></textarea></div>
             </div></div>
@@ -183,7 +201,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     <div class="modal-backdrop" aria-hidden="true"></div>
     <section class="modal-dialog atk-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="atkDetailTitle">
         <header class="modal-header"><div class="modal-title-group"><span class="modal-title-icon" aria-hidden="true">▤</span><div><p>AGENDARIS</p><h2 id="atkDetailTitle">Detail ATK Kantor</h2></div></div><button type="button" class="modal-close" data-atk-detail-close aria-label="Tutup detail ATK">×</button></header>
-        <div class="modal-body"><dl class="detail-list grid-two"><div><dt>Nama Barang</dt><dd data-atk-detail="nama_barang">—</dd></div><div><dt>Merek</dt><dd data-atk-detail="merek">—</dd></div><div><dt>Stok Barang</dt><dd data-atk-detail="stok_barang">—</dd></div><div><dt>Terpakai</dt><dd data-atk-detail="terpakai">—</dd></div><div class="full-detail"><dt>Keterangan</dt><dd data-atk-detail="keterangan">—</dd></div></dl></div>
+        <div class="modal-body"><dl class="detail-list grid-two"><div><dt>Nama Barang</dt><dd data-atk-detail="nama_barang">—</dd></div><div><dt>Merek</dt><dd data-atk-detail="merek">—</dd></div><div><dt>Stok Tersedia</dt><dd data-atk-detail="stok_barang">—</dd></div><div><dt>Terpakai</dt><dd data-atk-detail="terpakai">—</dd></div><div class="full-detail"><dt>Keterangan</dt><dd data-atk-detail="keterangan">—</dd></div></dl></div>
         <footer class="modal-footer"><button type="button" class="btn btn-ghost" data-atk-detail-close>Tutup</button><button type="button" class="btn btn-primary" data-atk-detail-edit>Ubah ATK</button></footer>
     </section>
 </div>
@@ -224,7 +242,10 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
     const open = (modal) => { modal.hidden = false; modal.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => modal.classList.add('open')); modal.querySelector('.modal-close')?.focus(); };
     const showErrors = (errors = []) => { errorsBox.replaceChildren(); errorsBox.hidden = errors.length === 0; if (!errors.length) return; const title = document.createElement('strong'); title.textContent = 'Periksa kembali data berikut:'; const list = document.createElement('ul'); errors.forEach((message) => { const item = document.createElement('li'); item.textContent = message; list.append(item); }); errorsBox.append(title, list); };
     const showPickupErrors = (errors = []) => { pickupErrors.replaceChildren(); pickupErrors.hidden = errors.length === 0; if (!errors.length) return; const title = document.createElement('strong'); title.textContent = 'Periksa kembali data berikut:'; const list = document.createElement('ul'); errors.forEach((message) => { const item = document.createElement('li'); item.textContent = message; list.append(item); }); pickupErrors.append(title, list); };
-    const openForm = (id = null, values = {}, errors = []) => { form.reset(); form.action = id === null ? baseUrl : `${baseUrl}/${encodeURIComponent(id)}`; document.getElementById('atkFormTitle').textContent = id === null ? 'Tambah ATK Kantor' : 'Ubah ATK Kantor'; document.getElementById('atkFormSubmit').textContent = id === null ? 'Simpan ATK' : 'Simpan Perubahan'; Object.entries(values || {}).forEach(([name, value]) => { const field = form.elements.namedItem(name); if (field) field.value = value ?? ''; }); showErrors(errors); open(formModal); };
+    const openForm = (id = null, values = {}, errors = []) => { form.reset(); form.elements.namedItem('stok_barang').disabled = id !== null; document.getElementById('atkStockEditHint').hidden = id === null; form.action = id === null ? baseUrl : `${baseUrl}/${encodeURIComponent(id)}`; document.getElementById('atkFormTitle').textContent = id === null ? 'Tambah ATK Kantor' : 'Ubah ATK Kantor'; document.getElementById('atkFormSubmit').textContent = id === null ? 'Simpan ATK' : 'Simpan Perubahan'; Object.entries(values || {}).forEach(([name, value]) => { const field = form.elements.namedItem(name); if (field) field.value = value ?? ''; }); showErrors(errors); open(formModal); };
+    const stockReceiptModal = document.getElementById('atkStockReceiptModal');
+    document.querySelector('[data-atk-stock-receipt-open]')?.addEventListener('click', (event) => { lastTrigger = event.currentTarget; event.currentTarget.closest('details')?.removeAttribute('open'); open(stockReceiptModal); });
+    document.querySelectorAll('[data-atk-stock-receipt-close]').forEach((button) => button.addEventListener('click', () => close(stockReceiptModal)));
     document.querySelector('[data-atk-create]')?.addEventListener('click', (event) => { lastTrigger = event.currentTarget; openForm(); });
     document.querySelector('[data-atk-proof-open]')?.addEventListener('click', (event) => { lastTrigger = event.currentTarget; event.currentTarget.closest('details')?.removeAttribute('open'); open(proofModal); });
     document.querySelector('[data-atk-proof-download-open]')?.addEventListener('click', (event) => { lastTrigger = event.currentTarget; open(proofDownloadModal); });

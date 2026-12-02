@@ -23,7 +23,7 @@ $renderer = new class {
         $pickupYears = [2026];
         $pager = new class { public function links(string $group, string $template): string { return '<nav>Halaman</nav>'; } };
         $popupState = null;
-        ob_start(); include __DIR__ . '/../../app/Views/agendaris/atk_kantor/index.php'; return ob_get_clean();
+        ob_start(); include __DIR__ . '/../../app/Views/modules/agendaris/atk_kantor/index.php'; return ob_get_clean();
     }
 };
 
@@ -33,7 +33,7 @@ $xpath = new DOMXPath($document);
 if ($xpath->query('//table[contains(@class,"atk-table")]//th')->length !== 6
     || $xpath->query('//table[contains(@class,"atk-table")]//th[text()="Nama Barang"]')->length !== 1
     || $xpath->query('//table[contains(@class,"atk-table")]//th[text()="Merek"]')->length !== 1
-    || $xpath->query('//table[contains(@class,"atk-table")]//th[text()="Stok Barang"]')->length !== 1
+    || $xpath->query('//table[contains(@class,"atk-table")]//th[text()="Stok Tersedia"]')->length !== 1
     || $xpath->query('//table[contains(@class,"atk-table")]//th[text()="Terpakai"]')->length !== 1
     || $xpath->query('//table[contains(@class,"atk-table")]//th[text()="Keterangan"]')->length !== 1) {
     throw new RuntimeException('Kolom tabel ATK Kantor belum lengkap.');

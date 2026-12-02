@@ -65,6 +65,7 @@ class SouvenirInventaris extends BaseController
             'loanRecords' => $this->inventoryLoanRecords(),
             'inventoryReturnRecords' => $this->inventoryReturnRecords(),
             'inventoryItems' => $this->inventoryItems(),
+            'stockReceiptItems' => (new AgendarisSouvenirInventarisModel())->orderBy('nama_item', 'ASC')->findAll(),
             'loanState' => session()->getFlashdata('inventory_loan_popup'),
             'loanListOpen' => session()->getFlashdata('inventory_loan_list_open'),
             'inventoryReturnState' => session()->getFlashdata('inventory_return_popup'),
@@ -96,6 +97,45 @@ class SouvenirInventaris extends BaseController
         return $this->saveRecord();
     }
 
+    public function storeStockReceipt(): RedirectResponse
+    {
+        $id = filter_var($this->request->getPost('item_id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $jumlah = $this->quantity('jumlah');
+        $date = $this->dateValue($this->request->getPost('tanggal_masuk'));
+        $notes = trim((string) $this->request->getPost('keterangan'));
+        if ($id === false || $jumlah === null || $jumlah < 1 || $date === null || mb_strlen($notes) > 500) {
+            return redirect()->to(site_url(self::URL))->with('error', 'Pilih item, tanggal yang valid, dan jumlah masuk minimal 1. Keterangan maksimal 500 karakter.');
+        }
+
+        $db = db_connect();
+        if (! $db->tableExists('agendaris_stock_receipts')) {
+            return redirect()->to(site_url(self::URL))->with('error', 'Pembaruan database barang masuk belum dijalankan.');
+        }
+        try {
+            $db->transBegin();
+            $item = $db->query('SELECT id, persediaan_awal, persediaan_akhir FROM agendaris_souvenir_inventaris WHERE id = ? AND deleted_at IS NULL FOR UPDATE', [$id])->getRowArray();
+            if ($item === null) throw new \RuntimeException('Item tidak ditemukan atau telah dihapus.');
+            if ((int) $item['persediaan_awal'] + $jumlah > 2147483647 || (int) $item['persediaan_akhir'] + $jumlah > 2147483647) throw new \RuntimeException('Jumlah stok melebihi batas yang diizinkan.');
+            if (! $db->table('agendaris_souvenir_inventaris')->where('id', $id)->update([
+                'persediaan_awal' => (int) $item['persediaan_awal'] + $jumlah,
+                'persediaan_akhir' => (int) $item['persediaan_akhir'] + $jumlah,
+                'updated_at' => date('Y-m-d H:i:s'),
+            ])) throw new \RuntimeException('Stok belum dapat diperbarui.');
+            if (! $db->table('agendaris_stock_receipts')->insert([
+                'item_id' => $id, 'jumlah' => $jumlah, 'tanggal_masuk' => $date,
+                'keterangan' => $notes === '' ? null : $notes,
+                'created_by' => $this->proofOfficer(), 'created_at' => date('Y-m-d H:i:s'),
+            ])) throw new \RuntimeException('Riwayat barang masuk belum dapat disimpan.');
+            if (! $db->transStatus()) throw new \RuntimeException('Barang masuk belum dapat disimpan.');
+            $db->transCommit();
+        } catch (\Throwable $error) {
+            $db->transRollback();
+            log_message('error', 'Barang masuk gagal: {message}', ['message' => $error->getMessage()]);
+            return redirect()->to(site_url(self::URL))->with('error', 'Barang masuk belum dapat disimpan. Periksa data dan coba lagi.');
+        }
+        return redirect()->to(site_url(self::URL))->with('success', 'Barang masuk berhasil disimpan dan persediaan akhir bertambah.');
+    }
+
     public function update(int $id): RedirectResponse
     {
         return $this->saveRecord($id, $this->findRecord($id));
@@ -104,7 +144,23 @@ class SouvenirInventaris extends BaseController
     public function destroy(int $id): RedirectResponse
     {
         $this->findRecord($id);
-        if (! $this->deleteRecord(new AgendarisSouvenirInventarisModel(), 'agendaris_souvenir_inventaris', $id)) {
+        $model = new AgendarisSouvenirInventarisModel();
+        $db = db_connect();
+        $hasReceipts = $db->tableExists('agendaris_stock_receipts')
+            && $db->table('agendaris_stock_receipts')->where('item_id', $id)->countAllResults() > 0;
+        if ($hasReceipts && $this->currentRoleIsAdmin()) {
+            $db->transStart();
+            $marked = $db->table('agendaris_souvenir_inventaris')->where('id', $id)->update([
+                'deleted_by_role' => (string) session()->get('auth_role'),
+                'deleted_by_name' => (string) session()->get('auth_display_name'),
+            ]);
+            $deleted = $marked && $model->delete($id);
+            $db->transComplete();
+            $deleted = $deleted && $db->transStatus();
+        } else {
+            $deleted = $this->deleteRecord($model, 'agendaris_souvenir_inventaris', $id);
+        }
+        if (! $deleted) {
             return redirect()->to(site_url(self::URL))->with('error', 'Data souvenir dan inventaris gagal dihapus.');
         }
 
@@ -355,7 +411,7 @@ class SouvenirInventaris extends BaseController
         $jenis = trim((string) $this->request->getPost('jenis'));
         $satuan = strtolower(trim((string) $this->request->getPost('satuan')));
         $keterangan = trim((string) $this->request->getPost('keterangan'));
-        $persediaanAwal = $this->quantity('persediaan_awal');
+        $persediaanAwal = $id === null ? $this->quantity('persediaan_awal') : (int) ($existing['persediaan_awal'] ?? 0);
         $persediaanAkhir = $id === null ? $persediaanAwal : (int) ($existing['persediaan_akhir'] ?? 0);
         $errors = [];
 
@@ -376,7 +432,7 @@ class SouvenirInventaris extends BaseController
                     'nama_item' => $namaItem,
                     'jenis' => $jenis,
                     'satuan' => $satuan,
-                    'persediaan_awal' => (string) $this->request->getPost('persediaan_awal'),
+                    'persediaan_awal' => $id === null ? (string) $this->request->getPost('persediaan_awal') : (string) ($existing['persediaan_awal'] ?? 0),
                     'keterangan' => $keterangan,
                 ],
                 'errors' => array_values($errors),
@@ -392,6 +448,9 @@ class SouvenirInventaris extends BaseController
             'terpakai' => $persediaanAwal - $persediaanAkhir,
             'keterangan' => $keterangan === '' ? null : $keterangan,
         ];
+        if ($id !== null) {
+            unset($data['persediaan_awal'], $data['persediaan_akhir'], $data['terpakai']);
+        }
         $model = new AgendarisSouvenirInventarisModel();
         $saved = $id === null ? $model->insert($data) : $model->update($id, $data);
         if (! $saved) {
@@ -520,8 +579,7 @@ class SouvenirInventaris extends BaseController
         }
 
         return redirect()->to(site_url(self::URL))
-            ->with('success', $id === null ? 'Data pengambilan souvenir berhasil ditambahkan.' : 'Data pengambilan souvenir berhasil diperbarui.')
-            ->with('souvenir_pickup_list_open', true);
+            ->with('success', $id === null ? 'Data pengambilan souvenir berhasil ditambahkan.' : 'Data pengambilan souvenir berhasil diperbarui.');
     }
 
     private function saveReturn(?int $id = null, array $existing = []): RedirectResponse
@@ -615,8 +673,7 @@ class SouvenirInventaris extends BaseController
         }
 
         return redirect()->to(site_url(self::URL))
-            ->with('success', $id === null ? 'Data pengembalian souvenir berhasil ditambahkan.' : 'Data pengembalian souvenir berhasil diperbarui.')
-            ->with('souvenir_return_list_open', true);
+            ->with('success', $id === null ? 'Data pengembalian souvenir berhasil ditambahkan.' : 'Data pengembalian souvenir berhasil diperbarui.');
     }
 
     private function saveInventoryMovement(bool $isLoan, ?int $id = null, array $existing = []): RedirectResponse
@@ -625,7 +682,6 @@ class SouvenirInventaris extends BaseController
         $dateField = $isLoan ? 'tanggal_peminjaman' : 'tanggal_pengembalian';
         $quantityField = $isLoan ? 'jumlah_dipinjam' : 'jumlah_dikembalikan';
         $flashKey = $isLoan ? 'inventory_loan_popup' : 'inventory_return_popup';
-        $listFlashKey = $isLoan ? 'inventory_loan_list_open' : 'inventory_return_list_open';
         $label = $isLoan ? 'peminjaman' : 'pengembalian';
         $nama = trim((string) $this->request->getPost($nameField));
         $divisiBagian = trim((string) $this->request->getPost('divisi_bagian'));
@@ -682,7 +738,7 @@ class SouvenirInventaris extends BaseController
             return redirect()->to(site_url(self::URL))->with($flashKey, ['id' => $id, 'values' => $values, 'errors' => [$error->getMessage() ?: 'Data ' . $label . ' belum dapat disimpan.']]);
         }
 
-        return redirect()->to(site_url(self::URL))->with('success', 'Data ' . $label . ' inventaris berhasil ' . ($id === null ? 'ditambahkan.' : 'diperbarui.'))->with($listFlashKey, true);
+        return redirect()->to(site_url(self::URL))->with('success', 'Data ' . $label . ' inventaris berhasil ' . ($id === null ? 'ditambahkan.' : 'diperbarui.'));
     }
 
     private function destroyInventoryMovement(bool $isLoan, int $id): RedirectResponse
@@ -809,7 +865,7 @@ class SouvenirInventaris extends BaseController
     private function inventoryItems(): array
     {
         return db_connect()->query(
-            "SELECT id, nama_item, satuan, persediaan_akhir FROM agendaris_souvenir_inventaris WHERE deleted_at IS NULL AND LOWER(TRIM(jenis)) = ? ORDER BY nama_item ASC, id ASC",
+            "SELECT id, nama_item, satuan, persediaan_akhir, terpakai FROM agendaris_souvenir_inventaris WHERE deleted_at IS NULL AND LOWER(TRIM(jenis)) = ? ORDER BY nama_item ASC, id ASC",
             ['inventaris']
         )->getResultArray();
     }
@@ -872,13 +928,18 @@ class SouvenirInventaris extends BaseController
         $ids = array_values(array_unique(array_map('intval', $souvenirIds)));
         sort($ids, SORT_NUMERIC);
         $rows = $db->query(
-            'SELECT id, nama_item, persediaan_awal FROM agendaris_souvenir_inventaris WHERE deleted_at IS NULL AND id IN (' . implode(',', $ids) . ') ORDER BY id ASC FOR UPDATE'
+            'SELECT id, nama_item, jenis, persediaan_awal, persediaan_akhir, terpakai FROM agendaris_souvenir_inventaris WHERE deleted_at IS NULL AND id IN (' . implode(',', $ids) . ') ORDER BY id ASC FOR UPDATE'
         )->getResultArray();
 
+        $souvenirTotals = $this->movementTotals($db, $ids, false);
+        $inventoryTotals = $this->movementTotals($db, $ids, true);
         return array_map(static fn (array $row): array => [
             'id' => (int) $row['id'],
             'nama_item' => (string) $row['nama_item'],
             'persediaan_awal' => (int) $row['persediaan_awal'],
+            'persediaan_akhir' => (int) $row['persediaan_akhir'],
+            'terpakai' => (int) $row['terpakai'],
+            'movement_before' => (strtolower(trim($row['jenis'])) === 'inventaris' ? $inventoryTotals : $souvenirTotals)[(int) $row['id']] ?? 0,
         ], $rows);
     }
 
@@ -886,69 +947,47 @@ class SouvenirInventaris extends BaseController
     private function syncPickupStock(object $db, array $stockItems): void
     {
         if ($stockItems === []) return;
-
-        $ids = array_column($stockItems, 'id');
-        $usedRows = $db->table('agendaris_souvenir_pengambilan_item as pickup_item')
-            ->select('pickup_item.souvenir_id, SUM(pickup_item.jumlah_diambil) as jumlah_diambil')
-            ->join('agendaris_souvenir_pengambilan as pickup', 'pickup.id = pickup_item.pengambilan_id')
-            ->whereIn('pickup_item.souvenir_id', $ids)
-            ->where('pickup.deleted_at', null)
-            ->groupBy('pickup_item.souvenir_id')
-            ->get()
-            ->getResultArray();
-        $usedBySouvenir = [];
-        foreach ($usedRows as $row) $usedBySouvenir[(int) $row['souvenir_id']] = (int) $row['jumlah_diambil'];
-
-        $returnRows = $db->table('agendaris_souvenir_pengembalian_item as return_item')
-            ->select('return_item.souvenir_id, SUM(return_item.jumlah_dikembalikan) as jumlah_dikembalikan')
-            ->join('agendaris_souvenir_pengembalian as souvenir_return', 'souvenir_return.id = return_item.pengembalian_id')
-            ->whereIn('return_item.souvenir_id', $ids)
-            ->where('souvenir_return.deleted_at', null)
-            ->groupBy('return_item.souvenir_id')
-            ->get()
-            ->getResultArray();
-        $returnedBySouvenir = [];
-        foreach ($returnRows as $row) $returnedBySouvenir[(int) $row['souvenir_id']] = (int) $row['jumlah_dikembalikan'];
-
-        foreach ($stockItems as $stockItem) {
-            $used = ($usedBySouvenir[$stockItem['id']] ?? 0) - ($returnedBySouvenir[$stockItem['id']] ?? 0);
-            if ($used > $stockItem['persediaan_awal']) {
-                throw new \RuntimeException('Jumlah pengambilan ' . $stockItem['nama_item'] . ' melebihi stok yang tersedia.');
-            }
-        }
-
-        foreach ($stockItems as $stockItem) {
-            $used = ($usedBySouvenir[$stockItem['id']] ?? 0) - ($returnedBySouvenir[$stockItem['id']] ?? 0);
-            if (! $db->table('agendaris_souvenir_inventaris')->where('id', $stockItem['id'])->update([
-                'persediaan_akhir' => $stockItem['persediaan_awal'] - $used,
-                'terpakai' => max(0, $used),
-            ])) {
-                throw new \RuntimeException('Stok souvenir belum dapat diperbarui.');
-            }
-        }
+        $this->syncMovementStock($db, $stockItems, false);
     }
 
     /** @param list<array{id: int, nama_item: string, persediaan_awal: int}> $stockItems */
     private function syncInventoryLoanStock(object $db, array $stockItems): void
     {
-        if ($stockItems === []) return;
-        $ids = array_column($stockItems, 'id');
-        $loanRows = $db->table('agendaris_inventaris_peminjaman_item as loan_item')
-            ->select('loan_item.inventaris_id, SUM(loan_item.jumlah_dipinjam) as jumlah_dipinjam')
-            ->join('agendaris_inventaris_peminjaman as loan', 'loan.id = loan_item.peminjaman_id')
-            ->whereIn('loan_item.inventaris_id', $ids)->where('loan.deleted_at', null)->groupBy('loan_item.inventaris_id')->get()->getResultArray();
-        $returnRows = $db->table('agendaris_inventaris_pengembalian_item as return_item')
-            ->select('return_item.inventaris_id, SUM(return_item.jumlah_dikembalikan) as jumlah_dikembalikan')
-            ->join('agendaris_inventaris_pengembalian as inventory_return', 'inventory_return.id = return_item.pengembalian_id')
-            ->whereIn('return_item.inventaris_id', $ids)->where('inventory_return.deleted_at', null)->groupBy('return_item.inventaris_id')->get()->getResultArray();
-        $loans = []; foreach ($loanRows as $row) $loans[(int) $row['inventaris_id']] = (int) $row['jumlah_dipinjam'];
-        $returns = []; foreach ($returnRows as $row) $returns[(int) $row['inventaris_id']] = (int) $row['jumlah_dikembalikan'];
-        foreach ($stockItems as $stockItem) {
-            $used = ($loans[$stockItem['id']] ?? 0) - ($returns[$stockItem['id']] ?? 0);
-            if ($used > $stockItem['persediaan_awal']) throw new \RuntimeException('Jumlah peminjaman ' . $stockItem['nama_item'] . ' melebihi stok yang tersedia.');
-            if ($used < 0) throw new \RuntimeException('Jumlah pengembalian ' . $stockItem['nama_item'] . ' melebihi jumlah yang pernah dipinjam.');
-            if (! $db->table('agendaris_souvenir_inventaris')->where('id', $stockItem['id'])->update(['persediaan_akhir' => $stockItem['persediaan_awal'] - $used, 'terpakai' => $used])) {
-                throw new \RuntimeException('Stok inventaris belum dapat diperbarui.');
+        if ($stockItems !== []) $this->syncMovementStock($db, $stockItems, true);
+    }
+
+    /** Active outgoing quantities minus active returns, grouped by item. */
+    private function movementTotals(object $db, array $ids, bool $inventory): array
+    {
+        if ($ids === []) return [];
+        $prefix = $inventory ? 'agendaris_inventaris_' : 'agendaris_souvenir_';
+        $outgoing = $inventory ? 'peminjaman' : 'pengambilan';
+        $itemKey = $inventory ? 'inventaris_id' : 'souvenir_id';
+        $quantity = $inventory ? 'jumlah_dipinjam' : 'jumlah_diambil';
+        $totals = [];
+        foreach ([[$outgoing, $quantity, 1], ['pengembalian', 'jumlah_dikembalikan', -1]] as [$movement, $field, $sign]) {
+            $rows = $db->table($prefix . $movement . '_item as item')
+                ->select("item.$itemKey as item_id, SUM(item.$field) as quantity")
+                ->join($prefix . $movement . ' as movement', "movement.id = item.{$movement}_id")
+                ->whereIn("item.$itemKey", $ids)->where('movement.deleted_at', null)
+                ->groupBy("item.$itemKey")->get()->getResultArray();
+            foreach ($rows as $row) $totals[(int) $row['item_id']] = ($totals[(int) $row['item_id']] ?? 0) + $sign * (int) $row['quantity'];
+        }
+        return $totals;
+    }
+
+    private function syncMovementStock(object $db, array $stockItems, bool $inventory): void
+    {
+        $totals = $this->movementTotals($db, array_column($stockItems, 'id'), $inventory);
+        foreach ($stockItems as $item) {
+            $delta = ($totals[$item['id']] ?? 0) - $item['movement_before'];
+            $available = $item['persediaan_akhir'] - $delta;
+            $used = $item['terpakai'] + $delta;
+            if ($available < 0) throw new \RuntimeException('Jumlah barang ' . $item['nama_item'] . ' melebihi stok yang tersedia.');
+            if ($used < 0) throw new \RuntimeException('Jumlah pengembalian ' . $item['nama_item'] . ' melebihi jumlah terpakai atau dipinjam.');
+            if ($available > 2147483647 || $used > 2147483647) throw new \RuntimeException('Jumlah stok melebihi batas yang diizinkan.');
+            if (! $db->table('agendaris_souvenir_inventaris')->where('id', $item['id'])->update(['persediaan_akhir' => $available, 'terpakai' => $used])) {
+                throw new \RuntimeException('Stok belum dapat diperbarui.');
             }
         }
     }

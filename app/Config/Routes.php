@@ -294,6 +294,7 @@ $routes->group('agendaris', static function (RouteCollection $routes): void {
 
     $routes->group('souvenir-inventaris', static function (RouteCollection $routes): void {
         $routes->get('/', '\App\Modules\Agendaris\Controllers\SouvenirInventaris::index', ['as' => 'agendaris.souvenir_inventaris']);
+        $routes->post('barang-masuk', '\App\Modules\Agendaris\Controllers\SouvenirInventaris::storeStockReceipt', ['as' => 'agendaris.souvenir_inventaris.stock_receipt']);
         $routes->get('tambah', '\App\Modules\Agendaris\Controllers\SouvenirInventaris::create', ['as' => 'agendaris.souvenir_inventaris.create']);
         $routes->post('/', '\App\Modules\Agendaris\Controllers\SouvenirInventaris::store', ['as' => 'agendaris.souvenir_inventaris.store']);
         $routes->post('pengambilan', '\App\Modules\Agendaris\Controllers\SouvenirInventaris::storePickup', ['as' => 'agendaris.souvenir_inventaris.pickup.store']);
@@ -320,6 +321,7 @@ $routes->group('agendaris', static function (RouteCollection $routes): void {
 
     $routes->group('atk-kantor', static function (RouteCollection $routes): void {
         $routes->get('/', '\App\Modules\Agendaris\Controllers\AtkKantor::index', ['as' => 'agendaris.atk_kantor']);
+        $routes->post('barang-masuk', '\App\Modules\Agendaris\Controllers\AtkKantor::storeStockReceipt', ['as' => 'agendaris.atk_kantor.stock_receipt']);
         $routes->post('/', '\App\Modules\Agendaris\Controllers\AtkKantor::store', ['as' => 'agendaris.atk_kantor.store']);
         $routes->post('(:num)', '\App\Modules\Agendaris\Controllers\AtkKantor::update/$1', ['as' => 'agendaris.atk_kantor.update']);
         $routes->post('(:num)/hapus', '\App\Modules\Agendaris\Controllers\AtkKantor::destroy/$1', ['as' => 'agendaris.atk_kantor.destroy']);

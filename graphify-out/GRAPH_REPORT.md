@@ -1,26 +1,26 @@
-# Graph Report - operasional  (2026-12-01)
+# Graph Report - operasional  (2026-12-02)
 
 ## Corpus Check
-- 1159 files · ~2,862,064 words
+- 1164 files · ~2,863,372 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 64 file(s) not represented in the graph (top: (none) 19, .css 13, .xml 11)
 
 ## Summary
-- 9668 nodes · 20183 edges · 615 communities (176 shown, 439 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1313 edges (avg confidence: 0.85)
+- 9751 nodes · 20290 edges · 621 communities (172 shown, 449 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1321 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
 - tn
-- GeneratorTrait
+- BaseCommand
 - BaseContext
 - chart.umd.min.js
 - Sdm
 - db_connect
 - service
 - AccountSessionManager
-- InstanceValue
-- Time
+- SimpleXMLElementPlugin
+- Utils
 - Kint
 - BaseConnection
 - Email
@@ -29,9 +29,9 @@
 - CLI
 - re
 - Router
-- DokumenMasuk
-- Utils
-- FeatureTestTrait
+- RedirectResponse
+- SplFileInfo
+- Services
 - MonitoringKendaraan
 - updateElements
 - MethodValue
@@ -39,32 +39,32 @@
 - Modules
 - .update
 - n
-- Agendaris
+- Sppd
 - Forge
 - SiteURI
 - DOMDocument
 - BaseBuilder
 - DatabaseException
 - RouteCollection
-- MigrationRunner
+- InstanceValue
 - ro
 - RouteCollectionInterface
-- html_helper.php
+- .create
 - TestResponse
 - PksBarangJasa
 - Model
 - EncryptionException
-- CIUnitTestCase
+- Events
 - ho
 - ArrayValue
 - Seeder
-- SplFileInfo
-- system/Config/Services.php
+- TestDatabase
+- Namespaces
 - Parser
 - IncomingRequest
 - URI
 - ContextInterface
-- CITestStreamFilter
+- PhpStreamWrapper
 - BaseController
 - Magang
 - .getParsed
@@ -78,19 +78,19 @@
 - OCI8/Builder.php
 - selection.cjs
 - DokumenSpk
-- MemcachedHandler
+- AutoRouterImproved
 - ResponseTrait
 - Filters
-- BaseCast
+- InvalidArgumentException
 - import_transaction.php
 - Migration
-- Toolbar
+- MovementDatabase
 - HTTPException
 - PagerRenderer
 - ResponseTrait
 - o
-- DateTime
-- ResponseInterface
+- CookieException
+- RequestInterface
 - ValidationInterface
 - CURLRequest
 - sn
@@ -100,32 +100,32 @@
 - jt
 - Superglobals
 - Table
-- DataAset
+- DummyHandler
 - modals.js
 - Connection
 - Publisher
-- Cors
-- Session
+- ResponseInterface
+- Time
 - Database
 - LrWorkpaperSimulationService
 - upload.cjs
 - Closure
-- OracleLrSalaryParser
+- LrReportRows
 - config
 - TimeTrait
 - Security
-- AtkKantor
+- DataAset
 - stdClass
-- Result
-- RuntimeException
+- MySQLi/Connection.php
+- MigrationRunner
 - Connection
 - .view
 - Pager
-- Rules
+- ArrayHelper
 - attendance_action_menu.cjs
 - BaseHandler
 - DateTimeImmutable
-- Utilities/Routes.php
+- Config/Toolbar.php
 - SecurityException
 - FrameworkException
 - MicrotimeRepresentation
@@ -137,8 +137,8 @@
 - landing_navigation.js
 - LrFormulaService
 - LrDocumentExportService
-- SimpleXMLElementPlugin
-- helper
+- TestDatabase
+- text_helper.php
 - monitoring_period.php
 - preview.cjs
 - DatabaseHandler
@@ -151,50 +151,49 @@
 - Query
 - Entity
 - FileLocator
-- SessionException
-- BuktiBayar
+- Session
+- PageNotFoundException
 - Rules
 - CLIRequest
-- PageNotFoundException
+- AutoRouter
 - Connection
-- Sdm.php
-- RedirectResponse
-- PredisHandler
+- GeneratorTrait
+- FileCollection
+- ExceptionInterface
 - Escaper.php
 - View
-- FileCollection
-- LocalizationSync.php
+- CookieStore
+- LocalizationFinder
 - RkaWorkbookParser
-- current_url
+- CliRenderer
 - Stringable
 - RkaCalculator
 - Fabricator
 - File
-- FilterCollector
-- Autoloader
+- RequestTrait
+- RuntimeException
 - ResultInterface
 - Table
 - AbstractValue
 - UploadedFile
 - Language
-- FormatException
+- system/Config/Services.php
 - Header
 - Builder
-- ZipArchive
+- LrWorkpaperImportParser
 - MockCache
 - DatabaseTestTrait
 - delete.cjs
 - ImageException
-- CloneableCookieInterface
+- OracleLrSalaryParser
 - Escaper
 - FormatRules
 - LrMoney
-- Events
-- BaseService
+- ControllerMethodReader
+- CITestStreamFilter
 - FileHandler
 - Connection
-- ApcuHandler
-- LrWorkpaperImportParser
+- ClosureValue
 - DataException
 - MessageTrait
 - GDHandler
@@ -205,91 +204,89 @@
 - PagerInterface
 - DateTimeInterface
 - ConnectionInterface
-- InvalidArgumentException
-- FileCollection
+- ApiException
+- ApcuHandler
 - DownloadResponse
-- SessionInterface
-- LocalizationFinder
+- ForeignCharacters
+- Images
+- AbstractLogger
 - hs
-- BaseBuilder.php
+- BaseCollector
 - ViewException
-- Builder
+- PredisHandler
 - EssAttendanceReportParser
 - optimize-assets.cjs
-- .date
-- FileLocatorInterface
+- TransformerInterface
+- ControllerFinder
 - I18nException
 - Forge
 - ImageHandlerInterface
-- MockConnection
-- summarize_laba_rugi.mjs
 - RedisHandler
+- summarize_laba_rugi.mjs
+- AddPerihalPenerimaToDokumenMasuk
 - IncomingControlSheetPdf
 - Negotiate
-- Database
+- AssetWorkbookParser
+- MakeAgendarisIndependent
 - QueryInterface
-- RedisHandler
+- AddJumlahDanEkspedisiToDokumenKeluar
 - analyze_rka_relationship.mjs
 - lr_lob_filter.cjs
 - oracle_lr_delete.cjs
-- BaseCommand
-- ArrayHandler
+- Agendaris
+- ValidationException
 - bulk.php
 - HandlerInterface
 - .date
-- RequestTrait
+- LegacyAccounting202609
+- CorrectCabangSurabayaAttendanceWorkUnit
 - pagination.php
 - oracle_lr_upload.cjs
-- BaseCollector
+- Events
 - OutgoingRequest
-- CodeIgniter.php
-- Commands
+- Rules
+- NormalizeSdmManagerTitles
 - Test/Fabricator.php
 - LoggerTrait
-- SouvenirInventaris.php
-- AutoRouter
-- BaseModel.php
-- TestGenerator
+- SouvenirPickupProofPdf
+- CreateDataAset
+- DateTime
+- RenameAgendarisSouvenirNamaToNamaItem
 - BaseTransformer
 - monitoring_expand.js
 - trace_rka.mjs
 - ref_oai_artifact_tool
 - AutoloadConfig.php
-- OracleLrImportService
+- RouterException
 - Validation
 - ShowTableInfo
 - .summary
 - Throwable
-- Result
-- Postgre/Builder.php
+- ExampleMigration
 - Product Requirements Document (PRD)
 - LogException
 - UploadedFileInterface
 - StringValue
-- ControllerMethodReader
+- .limit_chars
 - inflector_helper.php
-- CliRenderer
-- ControllerFinder
+- BaseBuilder.php
+- Database
 - require-dev
 - DataConverter
 - import_access.php
 - Result
-- Session
+- ResourceController
 - Result
-- Result
+- FileLocatorInterface
 - export_document.php
 - AddSatuanJumlahToDokumenMasuk
 - composer.json
 - period.js
-- AddDispositionTrackingToAgendaris
-- MockResult
+- ResourcePresenter
 - Parser/Parser.php
-- ClosureValue
-- CreateDataAset
-- CreateAgendarisSouvenirPengambilanItems
-- ControllerMethodReader
-- Forge
-- TwoVehicleMonitoringDummyData
+- Request
+- .highlight
+- Postgre/Builder.php
 - ClassifyOnDutyRequestAttendance
 - ShowOnDutyRequestOnHolidays
 - CodeIgniter 4 Framework
@@ -297,8 +294,8 @@
 - require
 - AddCompositionMappingToSdmEmployeeProfiles
 - Running Application Tests
-- Cell
-- .summary
+- ControllerMethodReader
+- Response
 - 5. Modul Dokumen dan Security
 - CreateUserSessions
 - SeparateAttendanceIncompleteCodes
@@ -311,24 +308,20 @@
 - NormalizePlainCbLeaveCode
 - NormalizeAdditionalEssLeaveCodes
 - login.php
-- RenameAgendarisSouvenirNamaToNamaItem
 - DotArrayFilter
 - SplitUmumUserRole
 - AddSoftDeleteToOracleLrImports
 - CreateDokumenMasuk
-- TableRepresentation
 - akutansi/monitoring_anggaran.php
 - RemoveNomorAgendaFromDokumenMasuk
 - CreateAgendaris
-- .run
-- MakeAgendarisIndependent
+- ZipArchive
 - AddBerkasToAgendaris
 - LoggerInterface
 - LogicException
 - AddWorkflowToDokumenKeluar
-- AddJumlahDanEkspedisiToDokumenKeluar
 - CreateSecurityHandoverHistory
-- HoneypotException
+- Akutansi.php
 - ChangeJumlahDokumenToVarchar
 - RenameWaitingProgressDokumenKeluar
 - EscaperInterface
@@ -341,12 +334,8 @@
 - 7. Modul Bagian Umum
 - SimplifyPksItemToKeterangan
 - AddShiftHandoverToDokumenMasuk
-- AbstractLogger
-- 6. Modul Agendaris
-- AddBerkasUrlToAccountingBuktiBayar
-- ExceptionInterface
+- Filters
 - AddAdminLoginPin
-- CreateAgendarisSouvenirPengambilan
 - 8. Modul SDM & Teller
 - AddJangkaWaktuToPksDokumen
 - RemoveVehicleNextServiceKilometer
@@ -360,27 +349,23 @@
 - AddNomorAgendaToDokumenMasuk
 - NormalizeVehicleStatusOptions
 - CreateSdmMagang
-- TestException
 - AddSecurityToDokumenKeluar
 - AddDisposisiToAgendaris
 - AddVehicleInternalPic
 - SyncVehicleKilometerFromMaintenance
 - CreateUsers
 - AddVehicleServiceBudget
-- .createMock
-- AddProgresToAgendaris
 - AddSoftDeleteToSdmAttendanceImports
-- AddSdmProcessingLockToAgendaris
-- Config/Events.php
+- IteratorFilter
 - CreateOutgoingSecurityHandoverHistory
 - AddVehicleOwnershipStatus
-- AddVehicleCustomDriver
+- Config/Events.php
 - ExtendAgendarisDispositionToFiveSteps
 - CreateOracleLrImports
 - Config/Validation.php
 - AddJumlahToAgendarisSouvenirPengambilanItems
-- CreateAgendarisAtkPengambilan
-- CorrectCabangSurabayaAttendanceWorkUnit
+- Views
+- Cells/Cell.php
 - ClearDeletedAccountingLrImportCache
 - autoload
 - config
@@ -395,21 +380,19 @@
 - toolbarstandalone.js
 - {closure#1}
 - SyncPickedDocumentsToAgendaris
-- AddColumnScopeToAccountingLrFormulaRules
-- RebasePksDocumentSequence
+- 10. Model data target
 - CreateAgendarisSouvenirInventaris
 - RKA template checks
 - DOMElement
 - CreateAccountingBuktiBayar
 - AGENTS.md
 - AddTanggalSecurityToDokumenMasuk
-- LegacyAccounting202609
+- Logs
 - NormalizeVehicleMaintenanceSchedule
 - NormalizeVehicleManagementUnit
 - AddVehicleCustomName
-- RestrictDokumenSpkToSpkOnly
+- RendererInterface
 - CreateAgendarisSouvenirPengembalian
-- SetVehicleMaintenanceToThreeMonths
 - CreateAccountingLrRecapOverrides
 - AddSoftDeleteActorMetadata
 - EnableSoftDeletesAcrossApplication
@@ -418,72 +401,95 @@
 - ImproveAccountingLrMappingLabels
 - AddSatuanToAgendarisSouvenirInventaris
 - global_select_layout.cjs
-- CreateSdmAttendanceRecap
-- ExampleMigration
+- 6. Modul Agendaris
+- .summary
 - CreateAgendarisInventarisPengembalianItems
-- GenerateKey
-- 12. Kebutuhan nonfungsional
+- DotEnv
+- AddPengambilanToDokumenMasuk
 - CreateSdmOvertimeRecap
-- AddKeperluanKegiatanToAgendarisSouvenirPengambilan
 - AddFotoAsetLink
 - CreateSdmSppd
 - AddRolesAndOperationalUsers
-- AddPenyerahanAtToDokumenMasuk
-- AddNomorTanggalAgendarisToAgendaris
+- CreateDokumenKeluar
+- RemovePenerimaanFromDokumenKeluar
 - NormalizeVehicleServiceBudget
-- 11. Arsitektur Laravel yang direkomendasikan
+- AddTanggalSecurityToDokumenKeluar
 - CreateMonitoringAnggaranNotes
 - CreateAgendarisAtkKantor
-- 13. Strategi migrasi data
-- 1. Ringkasan produk
+- AlignSecurityHandoverWithRecipient
+- CreateVehicleMonitoring
 - CreateAgendarisInventarisPeminjamanItems
-- AddKeteranganToAgendarisSouvenirPengambilan
+- CreateAccountingLrSourceAdjustments
+- CreateAccountingLrSourceAdjustmentRequests
+- AddWorkUnitToSdmEmployeeProfiles
+- AddPenyerahanAtToDokumenMasuk
+- AddJenisToAgendarisSouvenirInventaris
 - CreateAgendarisInventarisPengembalian
 - AddSatuanToAgendarisAtkKantor
-- .create
 - AddProgresToDokumenKeluar
 - AddOutgoingWorkflowTimestamps
 - CreatePksBarangJasaModule
 - CreateAccountingRkaBudgets
+- CreateAgendarisInventarisPeminjaman
+- CreateAgendarisStockReceipts
+- Utilities/Routes.php
 - AddReportBasisToOracleLrImports
 - CreateSdmEmployeeProfiles
+- AddNomorTanggalAgendarisToAgendaris
+- AddDispositionTrackingToAgendaris
+- AddVehicleCustomDriver
+- CreateSdmAttendanceRecap
+- AddColumnScopeToAccountingLrFormulaRules
+- AddKeteranganToAgendarisSouvenirPengambilan
+- CreateAgendarisAtkStockReceipts
+- 12. Kebutuhan nonfungsional
+- 11. Arsitektur Laravel yang direkomendasikan
+- 13. Strategi migrasi data
+- 1. Ringkasan produk
+- MonitoringAnggaranExport
+- Cell
+- TableRepresentation
+- LrFormulaService.php
+- History
+- Files
+- FilterTestTrait
 
 ## God Nodes (most connected - your core abstractions)
-1. `Migration` - 273 edges
-2. `ResponseInterface` - 228 edges
+1. `Migration` - 277 edges
+2. `ResponseInterface` - 225 edges
 3. `service()` - 203 edges
 4. `AbstractValue` - 189 edges
-5. `RedirectResponse` - 165 edges
+5. `RedirectResponse` - 167 edges
 6. `CLI` - 155 edges
 7. `BaseBuilder` - 148 edges
 8. `DatabaseException` - 136 edges
 9. `tn` - 127 edges
-10. `config()` - 122 edges
+10. `site_url()` - 124 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Test Cases` --references--> `CIUnitTestCase`  [INFERRED]
   tests/README.md → system/Test/CIUnitTestCase.php
 - `{closure#19}()` --calls--> `db_connect()`  [INFERRED]
   app/Modules/Sdm/Controllers/Sdm.php → system/Common.php
-- `{closure#1}()` --calls--> `is_cli()`  [INFERRED]
-  app/Config/Events.php → system/Common.php
-- `{closure#1}()` --calls--> `service()`  [INFERRED]
-  app/Config/Events.php → system/Common.php
-- `Historical accounting migration dependencies` --references--> `LegacyAccounting202609`  [INFERRED]
-  app/Database/Support/README.md → app/Database/Support/LegacyAccounting202609.php
+- `Historical accounting migration dependencies` --references--> `LrReportRows`  [INFERRED]
+  app/Database/Support/README.md → app/Libraries/LrReportRows.php
+- `Historical accounting migration dependencies` --references--> `OracleLrSalaryParser`  [INFERRED]
+  app/Database/Support/README.md → app/Libraries/OracleLrSalaryParser.php
+- `Struktur Modul Aplikasi` --references--> `Agendaris`  [INFERRED]
+  app/Modules/README.md → app/Modules/Agendaris/Controllers/Agendaris.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (615 total, 439 thin omitted)
+## Communities (621 total, 449 thin omitted)
 
 ### Community 0 - "tn"
 Cohesion: 0.04
 Nodes (22): addBox(), beforeUpdate(), configure(), d(), es(), f(), generateLabels(), Ie() (+14 more)
 
-### Community 1 - "GeneratorTrait"
-Cohesion: 0.07
-Nodes (9): Generators, GeneratorTrait, CommandGenerator, ConfigGenerator, FilterGenerator, ScaffoldGenerator, SeederGenerator, TransformerGenerator (+1 more)
+### Community 1 - "BaseCommand"
+Cohesion: 0.06
+Nodes (13): SetupDataAset, BaseCommand, ClearCache, MigrateStatus, SeederGenerator, TestGenerator, TransformerGenerator, Help (+5 more)
 
 ### Community 2 - "BaseContext"
 Cohesion: 0.03
@@ -494,28 +500,28 @@ Cohesion: 0.03
 Nodes (73): ai(), at(), average(), beforeDatasetDraw(), beforeDatasetsDraw(), beforeDraw(), buildLookupTable(), ca (+65 more)
 
 ### Community 4 - "Sdm"
-Cohesion: 0.08
-Nodes (5): {closure#11}(), {closure#13}(), Sdm, SdmAttendanceImportModel, SdmEmployeeProfileModel
+Cohesion: 0.05
+Nodes (7): {closure#11}(), {closure#13}(), {closure#19}(), Sdm, SdmAttendanceImportModel, SdmAttendanceRecordModel, SdmEmployeeProfileModel
 
 ### Community 5 - "db_connect"
 Cohesion: 0.08
 Nodes (7): SouvenirInventaris, AgendarisInventarisPeminjamanModel, AgendarisInventarisPengembalianModel, AgendarisSouvenirInventarisModel, AgendarisSouvenirPengambilanModel, AgendarisSouvenirPengembalianModel, db_connect()
 
 ### Community 6 - "service"
-Cohesion: 0.06
-Nodes (34): {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}(), app_timezone(), cache(), class_uses_recursive(), command() (+26 more)
+Cohesion: 0.03
+Nodes (47): {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}(), cache(), class_uses_recursive(), command() (+39 more)
 
 ### Community 7 - "AccountSessionManager"
 Cohesion: 0.06
-Nodes (11): UserRoles, Auth, {closure#3}(), KelolaAkun, AccountSessionManager, UserModel, 10.1 Fondasi target Laravel, 10.2 Tabel bisnis yang perlu dimigrasikan (+3 more)
+Nodes (6): UserRoles, Auth, {closure#3}(), KelolaAkun, AccountSessionManager, UserModel
 
-### Community 8 - "InstanceValue"
-Cohesion: 0.04
-Nodes (6): BlacklistPlugin, DateTimePlugin, DateTimeValue, DomNodeListValue, DomNodeValue, InstanceValue
+### Community 8 - "SimpleXMLElementPlugin"
+Cohesion: 0.09
+Nodes (4): SimpleXMLElementPlugin, ArrayContext, ClassOwnedContext, SimpleXMLElementValue
 
-### Community 9 - "Time"
-Cohesion: 0.07
-Nodes (6): WincacheHandler, TimestampCast, {closure#1}(), DatetimeCast, now(), Time
+### Community 9 - "Utils"
+Cohesion: 0.05
+Nodes (6): AbstractPlugin, MicrotimePlugin, PluginInterface, TextRenderer, Utils, ParameterBag
 
 ### Community 10 - "Kint"
 Cohesion: 0.04
@@ -526,31 +532,35 @@ Cohesion: 0.07
 Nodes (3): function_usable(), Email, word_wrap()
 
 ### Community 13 - "csrf_hash"
-Cohesion: 0.08
-Nodes (8): Disposition, ProgresDokumen, AgendarisModel, DokumenKeluar, DokumenKeluarModel, csrf_field(), csrf_hash(), csrf_token()
+Cohesion: 0.11
+Nodes (6): ProgresDokumen, DokumenKeluar, DokumenMasuk, csrf_field(), csrf_hash(), csrf_token()
 
 ### Community 15 - "CLI"
 Cohesion: 0.04
-Nodes (12): CLI, {closure#1}(), Migrate, {closure#1}(), MigrateRollback, ListCommands, LocalizationSync, {closure#1}() (+4 more)
+Nodes (11): CLI, {closure#1}(), Migrate, {closure#1}(), MigrateRollback, ListCommands, {closure#1}(), FilterCheck (+3 more)
 
 ### Community 16 - "re"
 Cohesion: 0.07
 Nodes (14): evaluate(), number(), normalized(), normalize(), normalize_formula(), shift_formula(), clean(), main() (+6 more)
 
 ### Community 17 - "Router"
-Cohesion: 0.06
-Nodes (3): ExceptionInterface, RouterException, Router
-
-### Community 18 - "DokumenMasuk"
-Cohesion: 0.11
-Nodes (4): SecurityPersonnel, DistribusiDokumen, DokumenMasuk, DokumenMasukModel
-
-### Community 19 - "Utils"
 Cohesion: 0.05
-Nodes (6): AbstractPlugin, MicrotimePlugin, PluginInterface, TextRenderer, Utils, ParameterBag
+Nodes (7): Feature, HTTPExceptionInterface, BadRequestException, RedirectException, ResponsableInterface, Router, RouterInterface
+
+### Community 18 - "RedirectResponse"
+Cohesion: 0.05
+Nodes (10): Dashboard, DeletedData, Welcome, AtkKantor, AtkKantorModel, Akutansi, {closure#2}(), log_message() (+2 more)
+
+### Community 19 - "SplFileInfo"
+Cohesion: 0.09
+Nodes (5): FsPathPlugin, SplFileInfoPlugin, StreamPlugin, SplFileInfoRepresentation, SplFileInfoValue
+
+### Community 20 - "Services"
+Cohesion: 0.09
+Nodes (5): Services, single_service(), ControllerTestTrait, FeatureTestTrait, service()
 
 ### Community 21 - "MonitoringKendaraan"
-Cohesion: 0.12
+Cohesion: 0.14
 Nodes (6): {closure#2}(), MonitoringKendaraan, VehicleActivityLogModel, VehicleDocumentModel, VehicleMaintenanceModel, VehicleModel
 
 ### Community 22 - "updateElements"
@@ -563,11 +573,11 @@ Nodes (7): ClassHooksPlugin, ClassMethodsPlugin, MethodContext, DeclaredCallable
 
 ### Community 24 - "BadMethodCallException"
 Cohesion: 0.04
-Nodes (8): BasePreparedQuery, PreparedQuery, PreparedQuery, PreparedQuery, PreparedQueryInterface, PreparedQuery, PreparedQuery, BadMethodCallException
+Nodes (9): WincacheHandler, BasePreparedQuery, PreparedQuery, PreparedQuery, PreparedQuery, PreparedQueryInterface, PreparedQuery, PreparedQuery (+1 more)
 
 ### Community 25 - "Modules"
-Cohesion: 0.09
-Nodes (6): Autoload, Modules, Namespaces, AutoloadConfig, Modules, MockAutoload
+Cohesion: 0.04
+Nodes (8): Autoload, Modules, WorkerMode, Autoloader, AutoloadConfig, BaseService, Modules, MockAutoload
 
 ### Community 26 - ".update"
 Cohesion: 0.09
@@ -578,36 +588,40 @@ Cohesion: 0.06
 Nodes (26): afterDatasetsUpdate(), Be(), bo, fn(), gn(), H(), l(), ii() (+18 more)
 
 ### Community 29 - "Forge"
-Cohesion: 0.06
-Nodes (3): Forge, Forge, Forge
+Cohesion: 0.05
+Nodes (4): Forge, Forge, Forge, Forge
 
 ### Community 33 - "DatabaseException"
-Cohesion: 0.06
-Nodes (9): BaseUtils, DatabaseException, Utils, Builder, Utils, Utils, Builder, Utils (+1 more)
+Cohesion: 0.05
+Nodes (10): BaseUtils, DatabaseException, Utils, Builder, Utils, Builder, Utils, Builder (+2 more)
 
 ### Community 34 - "RouteCollection"
 Cohesion: 0.07
 Nodes (21): {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}() (+13 more)
 
+### Community 35 - "InstanceValue"
+Cohesion: 0.04
+Nodes (6): BlacklistPlugin, DateTimePlugin, DateTimeValue, DomNodeListValue, DomNodeValue, InstanceValue
+
 ### Community 36 - "ro"
 Cohesion: 0.09
 Nodes (15): ao(), Bi(), buildTicks(), Ci(), co(), da(), Do(), eo() (+7 more)
 
-### Community 38 - "html_helper.php"
-Cohesion: 0.14
-Nodes (20): DocTypes, slash_item(), _solidus(), audio(), doctype(), embed(), _has_protocol(), img() (+12 more)
+### Community 40 - "PksBarangJasa"
+Cohesion: 0.10
+Nodes (5): PksBarangJasa, PksDokumenModel, PksItemModel, PksKerjasamaModel, PksMitraModel
 
 ### Community 41 - "Model"
-Cohesion: 0.06
-Nodes (11): AgendarisInventarisPeminjamanItemModel, AgendarisInventarisPengembalianItemModel, AgendarisSouvenirPengambilanItemModel, AgendarisSouvenirPengembalianItemModel, AccountingLrRecapOverrideModel, SdmAttendanceCalendarModel, SdmOvertimeRecordModel, PksDokumenModel (+3 more)
+Cohesion: 0.04
+Nodes (11): AgendarisInventarisPeminjamanItemModel, AgendarisInventarisPengembalianItemModel, AgendarisSouvenirPengambilanItemModel, AgendarisSouvenirPengembalianItemModel, AtkPengambilanItemModel, AtkPengambilanModel, AccountingLrRecapOverrideModel, SdmAttendanceCalendarModel (+3 more)
 
 ### Community 42 - "EncryptionException"
-Cohesion: 0.06
-Nodes (8): Encryption, EncrypterInterface, Encryption, EncryptionException, BaseHandler, OpenSSLHandler, SodiumHandler, KeyRotationDecorator
+Cohesion: 0.08
+Nodes (6): EncrypterInterface, EncryptionException, BaseHandler, OpenSSLHandler, SodiumHandler, KeyRotationDecorator
 
-### Community 43 - "CIUnitTestCase"
-Cohesion: 0.10
-Nodes (4): CIUnitTestCase, MockCodeIgniter, ReflectionHelper, ExampleSessionTest
+### Community 43 - "Events"
+Cohesion: 0.04
+Nodes (8): Events, ArrayHandler, CIUnitTestCase, MockCodeIgniter, MockEmail, MockEvents, ReflectionHelper, ExampleSessionTest
 
 ### Community 44 - "ho"
 Cohesion: 0.07
@@ -618,28 +632,32 @@ Cohesion: 0.05
 Nodes (8): ThrowablePlugin, TracePlugin, TracePlugin, ArrayValue, SourceRepresentation, ThrowableValue, TraceFrameValue, TraceValue
 
 ### Community 46 - "Seeder"
-Cohesion: 0.10
-Nodes (8): AgendarisSouvenirInventarisDummyData, AtkKantorDummyData, DataAsetSeptember2026, DokumenSpkSpreadsheetData, SdmTellerDummyData, ThreeDummyWorkflowData, Seeder, ExampleSeeder
+Cohesion: 0.07
+Nodes (12): AgendarisSouvenirInventarisDummyData, AtkKantorDummyData, DataAsetSeptember2026, DokumenSpkSpreadsheetData, DummyOperationalData, PksWorkflowDummyData, SdmTellerDummyData, ThreeDummyWorkflowData (+4 more)
 
-### Community 47 - "SplFileInfo"
-Cohesion: 0.09
-Nodes (5): FsPathPlugin, SplFileInfoPlugin, StreamPlugin, SplFileInfoRepresentation, SplFileInfoValue
+### Community 47 - "TestDatabase"
+Cohesion: 0.08
+Nodes (8): BaseController, redirect(), RedirectResponse, ResponseInterface, session(), TestDatabase, TestRequest, TestSession
 
-### Community 48 - "system/Config/Services.php"
-Cohesion: 0.06
-Nodes (14): ContentSecurityPolicy, Cors, CURLRequest, Email, Honeypot, Images, Logger, Migrations (+6 more)
+### Community 50 - "IncomingRequest"
+Cohesion: 0.07
+Nodes (4): FileCollection, {closure#1}(), IncomingRequest, MockIncomingRequest
+
+### Community 51 - "URI"
+Cohesion: 0.08
+Nodes (3): {closure#1}(), URICast, URI
 
 ### Community 52 - "ContextInterface"
 Cohesion: 0.04
 Nodes (11): ArrayObjectPlugin, ConstructablePluginInterface, Parser, PluginInterface, ProxyPlugin, ClosedResourceValue, ContextInterface, ResourceValue (+3 more)
 
-### Community 53 - "CITestStreamFilter"
-Cohesion: 0.06
-Nodes (5): InputOutput, CITestStreamFilter, MockInputOutput, PhpStreamWrapper, StreamFilterTrait
+### Community 53 - "PhpStreamWrapper"
+Cohesion: 0.11
+Nodes (3): InputOutput, MockInputOutput, PhpStreamWrapper
 
 ### Community 54 - "BaseController"
-Cohesion: 0.09
-Nodes (8): BaseController, BagianUmum2, NonBelanjaModal, PengadaanBarangJasa, ManagerOperasional, Struktur Modul Aplikasi, Sppd, SppdModel
+Cohesion: 0.05
+Nodes (13): Disposition, SecurityPersonnel, BaseController, Landing, AgendarisModel, BagianUmum2, NonBelanjaModal, PengadaanBarangJasa (+5 more)
 
 ### Community 56 - ".getParsed"
 Cohesion: 0.08
@@ -650,20 +668,16 @@ Cohesion: 0.09
 Nodes (8): an(), as(), ln(), on, rs(), ts(), xt, field()
 
 ### Community 58 - "Paths"
-Cohesion: 0.06
-Nodes (7): Optimize, Paths, preload, Boot, Environment, {closure#1}(), DotEnv
+Cohesion: 0.07
+Nodes (6): Optimize, Paths, preload, Boot, Console, Environment
 
 ### Community 59 - "Entity.php"
 Cohesion: 0.07
 Nodes (10): ArrayCast, BaseCast, BooleanCast, CSVCast, FloatCast, IntBoolCast, IntegerCast, ObjectCast (+2 more)
 
 ### Community 61 - "CodeIgniter"
-Cohesion: 0.08
-Nodes (5): Cache, Services, CodeIgniter, is_really_writable(), single_service()
-
-### Community 62 - "Cookie"
-Cohesion: 0.06
-Nodes (3): cookie(), Cookie, CookieException
+Cohesion: 0.05
+Nodes (7): Cache, CacheFactory, CodeIgniter, InfoCache, Iterator, CriticalError, number_to_size()
 
 ### Community 63 - "Factories"
 Cohesion: 0.06
@@ -681,37 +695,29 @@ Nodes (33): assert, back, confirmation, editExisting, editTrigger, element(), ex
 Cohesion: 0.15
 Nodes (3): {closure#2}(), DokumenSpk, DokumenSpkModel
 
-### Community 69 - "Filters"
-Cohesion: 0.08
-Nodes (3): FilterException, Filters, FilterTestTrait
-
-### Community 70 - "BaseCast"
-Cohesion: 0.06
-Nodes (10): ArrayCast, BaseCast, BooleanCast, CastInterface, CSVCast, FloatCast, IntBoolCast, IntegerCast (+2 more)
+### Community 70 - "InvalidArgumentException"
+Cohesion: 0.04
+Nodes (13): ArrayCast, BaseCast, BooleanCast, CastInterface, CSVCast, DatetimeCast, FloatCast, IntBoolCast (+5 more)
 
 ### Community 71 - "import_transaction.php"
 Cohesion: 0.07
 Nodes (8): AssetWorkbookParser, BaseController, DataAsetModel, ImportDatabase, ImportFile, ImportRequest, redirect(), RedirectResponse
 
 ### Community 72 - "Migration"
-Cohesion: 0.05
-Nodes (12): AddPerihalPenerimaToDokumenMasuk, AddPengambilanToDokumenMasuk, CreateDokumenKeluar, RemovePenerimaanFromDokumenKeluar, AddTanggalSecurityToDokumenKeluar, AlignSecurityHandoverWithRecipient, CreateVehicleMonitoring, AddWorkUnitToSdmEmployeeProfiles (+4 more)
-
-### Community 73 - "Toolbar"
-Cohesion: 0.09
-Nodes (4): Config, History, Toolbar, sanitize_filename()
-
-### Community 76 - "ResponseTrait"
 Cohesion: 0.06
-Nodes (5): ResponseTrait, ResourceController, ResourcePresenter, MockResourceController, MockResourcePresenter
+Nodes (11): AddProgresToAgendaris, RebasePksDocumentSequence, RestrictDokumenSpkToSpkOnly, SetVehicleMaintenanceToThreeMonths, AddSdmProcessingLockToAgendaris, AddBerkasUrlToAccountingBuktiBayar, CreateAgendarisSouvenirPengambilan, CreateAgendarisSouvenirPengambilanItems (+3 more)
+
+### Community 73 - "MovementDatabase"
+Cohesion: 0.15
+Nodes (3): BaseController, MovementDatabase, MovementRows
 
 ### Community 77 - "o"
 Cohesion: 0.12
 Nodes (13): a(), determineDataLimits(), Di(), g(), g(), m(), o(), p() (+5 more)
 
-### Community 79 - "ResponseInterface"
-Cohesion: 0.04
-Nodes (20): Filters, AuthFilter, FriendlyCsrfFilter, PreserveListFiltersFilter, RoleAccessFilter, Filters, Cors, CSRF (+12 more)
+### Community 79 - "RequestInterface"
+Cohesion: 0.06
+Nodes (16): Filters, AuthFilter, FriendlyCsrfFilter, PreserveListFiltersFilter, RoleAccessFilter, Filters, Cors, CSRF (+8 more)
 
 ### Community 82 - "sn"
 Cohesion: 0.10
@@ -729,72 +735,76 @@ Nodes (31): #a(), addToFolder(), #c(), constructor(), d(), E(), f(), folder() (+
 Cohesion: 0.09
 Nodes (14): Bt(), color(), Ft(), Gt(), It(), jt(), kt(), mt() (+6 more)
 
-### Community 89 - "DataAset"
-Cohesion: 0.12
-Nodes (7): AssetPeriod, AssetWorkbookParser, DataAset, DataAsetModel, assetRow(), cell(), workbook()
-
 ### Community 90 - "modals.js"
 Cohesion: 0.08
 Nodes (20): create, deleteForm, detail, detailEdit, detailModal, document, edit, errors (+12 more)
 
+### Community 91 - "Connection"
+Cohesion: 0.07
+Nodes (4): clean_path(), remove_invisible_characters(), render_backtrace(), Connection
+
 ### Community 92 - "Publisher"
-Cohesion: 0.06
-Nodes (10): Publisher, Publish, Publisher, directory_mirror(), get_dir_file_info(), get_file_info(), same_file(), write_file() (+2 more)
+Cohesion: 0.08
+Nodes (6): Publisher, Publish, Publisher, same_file(), PublisherException, Publisher
+
+### Community 93 - "ResponseInterface"
+Cohesion: 0.05
+Nodes (6): Cors, ResponseInterface, Cache, Filter, Restrict, RouteAttributeInterface
+
+### Community 94 - "Time"
+Cohesion: 0.04
+Nodes (7): {closure#1}(), DatetimeCast, now(), Time, Session, SessionInterface, MockSession
 
 ### Community 95 - "Database"
 Cohesion: 0.11
-Nodes (3): Database, Seed, Config
+Nodes (4): Database, Seed, MigrationGenerator, Config
 
 ### Community 98 - "upload.cjs"
 Cohesion: 0.07
 Nodes (24): alert, assert, back, confirmation, file, fileStage, flag, form (+16 more)
 
-### Community 99 - "Closure"
-Cohesion: 0.04
-Nodes (6): CacheInterface, BaseHandler, DummyHandler, Iterator, Throttler, ThrottlerInterface
-
-### Community 100 - "OracleLrSalaryParser"
-Cohesion: 0.04
-Nodes (32): AddFullRealizationOracleMappings, Historical accounting migration dependencies, Isolated integration verification, LrReportRows, LrSignRules, OracleLrSalaryParser, {closure#3}(), {closure#10}() (+24 more)
+### Community 100 - "LrReportRows"
+Cohesion: 0.07
+Nodes (8): AddFullRealizationOracleMappings, LrReportRows, assertEveryDisplayedRowHasDummyValue(), detailLabels(), displayedValueLabels(), distributeAcrossLabels(), dummyValues(), reportColumns()
 
 ### Community 101 - "config"
-Cohesion: 0.06
-Nodes (13): App, Hostnames, config(), Services, anchor(), anchor_popup(), index_page(), uri_string() (+5 more)
+Cohesion: 0.05
+Nodes (16): App, Hostnames, app_timezone(), config(), Services, Config, anchor(), anchor_popup() (+8 more)
 
 ### Community 103 - "Security"
+Cohesion: 0.09
+Nodes (4): Cookie, Security, Security, MockSecurity
+
+### Community 104 - "DataAset"
+Cohesion: 0.18
+Nodes (3): AssetPeriod, DataAset, DataAsetModel
+
+### Community 106 - "MySQLi/Connection.php"
 Cohesion: 0.12
-Nodes (3): Security, Security, MockSecurity
+Nodes (3): Result, fingerprint(), mappingValues()
 
-### Community 104 - "AtkKantor"
-Cohesion: 0.14
-Nodes (4): AtkKantor, AtkKantorModel, AtkPengambilanItemModel, AtkPengambilanModel
-
-### Community 107 - "RuntimeException"
-Cohesion: 0.06
-Nodes (13): CacheFactory, CacheException, CLIException, InfoCache, Optimize, DebugTraceableTrait, RuntimeException, ExceptionInterface (+5 more)
+### Community 107 - "MigrationRunner"
+Cohesion: 0.12
+Nodes (3): Migrations, MigrationRunner, ConfigException
 
 ### Community 109 - ".view"
-Cohesion: 0.07
-Nodes (8): LrRealizationService, RkaBudgetService, {closure#1}(), {closure#10}(), {closure#12}(), {closure#3}(), AccountingLrImportModel, AccountingRkaBudgetModel
+Cohesion: 0.09
+Nodes (4): LrRealizationService, RkaBudgetService, AccountingLrImportModel, AccountingRkaBudgetModel
 
-### Community 111 - "Rules"
-Cohesion: 0.07
-Nodes (5): ArrayHelper, array_deep_search(), array_group_by(), dot_array_search(), Rules
+### Community 111 - "ArrayHelper"
+Cohesion: 0.12
+Nodes (5): ArrayHelper, array_deep_search(), array_flatten_with_dots(), array_group_by(), dot_array_search()
 
 ### Community 112 - "attendance_action_menu.cjs"
 Cohesion: 0.20
 Nodes (10): assert, attendance, buttonFor(), { chromium }, fs, path, reference, root (+2 more)
-
-### Community 115 - "Utilities/Routes.php"
-Cohesion: 0.19
-Nodes (3): Routes, SampleURIGenerator, DefinedRouteCollector
 
 ### Community 116 - "SecurityException"
 Cohesion: 0.11
 Nodes (3): InvalidChars, SecurityException, SecurityInterface
 
 ### Community 117 - "FrameworkException"
-Cohesion: 0.11
+Cohesion: 0.13
 Nodes (3): DownloadException, FrameworkException, ModelException
 
 ### Community 118 - "MicrotimeRepresentation"
@@ -802,24 +812,24 @@ Cohesion: 0.08
 Nodes (3): MicrotimePlugin, MicrotimeValue, MicrotimeRepresentation
 
 ### Community 119 - "form_helper.php"
-Cohesion: 0.13
-Nodes (23): stringify_attributes(), form_button(), form_checkbox(), form_datalist(), form_dropdown(), form_fieldset(), form_hidden(), form_input() (+15 more)
+Cohesion: 0.07
+Nodes (44): DocTypes, slash_item(), _solidus(), stringify_attributes(), form_button(), form_checkbox(), form_datalist(), form_dropdown() (+36 more)
+
+### Community 120 - "BaseResult"
+Cohesion: 0.06
+Nodes (4): BaseResult, Result, Result, MockResult
 
 ### Community 124 - "landing_navigation.js"
 Cohesion: 0.12
 Nodes (16): about, card, classes(), css, document, element(), flow, fs (+8 more)
 
-### Community 125 - "LrFormulaService"
-Cohesion: 0.09
-Nodes (3): CreateAccountingLrFormulaRules, {closure#6}(), LrFormulaService
+### Community 127 - "TestDatabase"
+Cohesion: 0.08
+Nodes (8): BaseController, redirect(), RedirectResponse, ResponseInterface, session(), TestDatabase, TestRequest, TestSession
 
-### Community 127 - "SimpleXMLElementPlugin"
-Cohesion: 0.09
-Nodes (4): SimpleXMLElementPlugin, ArrayContext, ClassOwnedContext, SimpleXMLElementValue
-
-### Community 128 - "helper"
-Cohesion: 0.06
-Nodes (13): ForeignCharacters, helper(), ForeignCharacters, character_limiter(), convert_accented_characters(), _from_random(), highlight_phrase(), random_string() (+5 more)
+### Community 128 - "text_helper.php"
+Cohesion: 0.13
+Nodes (3): _from_random(), random_string(), strip_slashes()
 
 ### Community 129 - "monitoring_period.php"
 Cohesion: 0.11
@@ -845,45 +855,49 @@ Nodes (9): BaseController, MonitoringAnggaran, NoteDatabase, NoteRequest, NoteSe
 Cohesion: 0.09
 Nodes (23): suggest, ext-apcu, ext-curl, ext-dom, ext-exif, ext-fileinfo, ext-gd, ext-imagick (+15 more)
 
-### Community 137 - "SignalTrait"
-Cohesion: 0.10
-Nodes (3): SignalTrait, MigrateRefresh, is_windows()
-
 ### Community 140 - "FileLocator"
-Cohesion: 0.12
-Nodes (3): FileLocator, FileLocatorCached, get_filenames()
+Cohesion: 0.10
+Nodes (4): FileLocator, FileLocatorCached, get_filenames(), MockServices
 
-### Community 145 - "PageNotFoundException"
+### Community 141 - "Session"
+Cohesion: 0.05
+Nodes (8): Session, SessionException, BaseHandler, FileHandler, MemcachedHandler, RedisHandler, PersistsConnection, LoggerAwareTrait
+
+### Community 142 - "PageNotFoundException"
+Cohesion: 0.13
+Nodes (3): BuktiBayar, BuktiBayarModel, PageNotFoundException
+
+### Community 147 - "GeneratorTrait"
+Cohesion: 0.06
+Nodes (12): Generators, GeneratorTrait, CellGenerator, CommandGenerator, ConfigGenerator, ControllerGenerator, EntityGenerator, FilterGenerator (+4 more)
+
+### Community 148 - "FileCollection"
 Cohesion: 0.11
-Nodes (3): PageNotFoundException, Restrict, AutoRouterImproved
+Nodes (6): FileCollection, directory_map(), directory_mirror(), get_dir_file_info(), get_file_info(), set_realpath()
 
-### Community 148 - "RedirectResponse"
-Cohesion: 0.06
-Nodes (12): Dashboard, DeletedData, Landing, Welcome, Akutansi, SdmOvertimeImportModel, {closure#2}(), clean_path() (+4 more)
+### Community 149 - "ExceptionInterface"
+Cohesion: 0.24
+Nodes (5): BadFunctionCallException, ExceptionInterface, format_number(), number_to_amount(), number_to_currency()
 
-### Community 149 - "PredisHandler"
-Cohesion: 0.09
-Nodes (3): PredisHandler, Database, CriticalError
-
-### Community 152 - "FileCollection"
-Cohesion: 0.06
-Nodes (5): {closure#1}(), CookieStore, FileCollection, directory_map(), set_realpath()
-
-### Community 153 - "LocalizationSync.php"
-Cohesion: 0.12
-Nodes (3): ComposerScripts, DirectoryHasher, IteratorFilter
-
-### Community 155 - "current_url"
-Cohesion: 0.09
-Nodes (10): csp_script_nonce(), route_to(), script_tag(), auto_link(), current_url(), previous_url(), safe_mailto(), url_to() (+2 more)
+### Community 153 - "LocalizationFinder"
+Cohesion: 0.11
+Nodes (3): LocalizationFinder, LocalizationSync, ComposerScripts
 
 ### Community 157 - "RkaCalculator"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (12): RkaCalculator, RkaMoney, {closure#3}(), check(), {closure#1}(), {closure#10}(), {closure#13}(), {closure#14}() (+4 more)
+
+### Community 158 - "Fabricator"
+Cohesion: 0.09
+Nodes (6): model(), TestException, fake(), mock(), Fabricator, NativeHeadersStack
 
 ### Community 159 - "File"
 Cohesion: 0.18
 Nodes (7): File, FileSizeUnit, B, GB, KB, MB, TB
+
+### Community 161 - "RuntimeException"
+Cohesion: 0.06
+Nodes (11): CacheException, CLIException, Optimize, DebugTraceableTrait, RuntimeException, ExceptionInterface, FileException, FileNotFoundException (+3 more)
 
 ### Community 164 - "AbstractValue"
 Cohesion: 0.04
@@ -893,21 +907,21 @@ Nodes (22): Kint, DomPlugin, PluginBeginInterface, AbstractPlugin, BinaryPlugin,
 Cohesion: 0.08
 Nodes (4): Mimes, UploadedFile, FileRules, FileRules
 
-### Community 167 - "FormatException"
-Cohesion: 0.14
-Nodes (6): Format, FormatException, Format, FormatterInterface, JSONFormatter, XMLFormatter
-
-### Community 170 - "ZipArchive"
-Cohesion: 0.09
-Nodes (4): {closure#1}(), MagangWorkbookParser, {closure#1}(), SdmEmployeeWorkbookParser
+### Community 167 - "system/Config/Services.php"
+Cohesion: 0.03
+Nodes (23): ContentSecurityPolicy, Cors, CURLRequest, Email, Encryption, Format, Honeypot, Logger (+15 more)
 
 ### Community 172 - "DatabaseTestTrait"
-Cohesion: 0.12
-Nodes (3): DatabaseTestTrait, ExampleDatabaseTest, ExampleModel
+Cohesion: 0.08
+Nodes (4): SeeInDatabase, DatabaseTestTrait, ExampleDatabaseTest, ExampleModel
 
 ### Community 173 - "delete.cjs"
 Cohesion: 0.11
 Nodes (18): assert, button, close, confirmation, description, dialog, document, form (+10 more)
+
+### Community 175 - "OracleLrSalaryParser"
+Cohesion: 0.09
+Nodes (22): LrSignRules, OracleLrSalaryParser, {closure#3}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}() (+14 more)
 
 ### Community 176 - "Escaper"
 Cohesion: 0.22
@@ -915,47 +929,31 @@ Nodes (3): {closure#2}(), {closure#3}(), Escaper
 
 ### Community 178 - "LrMoney"
 Cohesion: 0.08
-Nodes (5): LrMoney, LrRealizationCalculator, {closure#2}(), MonitoringAnggaran, MonitoringAnggaranExport
+Nodes (4): LrMoney, LrRealizationCalculator, {closure#2}(), MonitoringAnggaran
 
-### Community 179 - "Events"
-Cohesion: 0.10
-Nodes (3): Events, MockEmail, MockEvents
-
-### Community 180 - "BaseService"
-Cohesion: 0.10
-Nodes (3): WorkerMode, BaseService, MockServices
-
-### Community 182 - "Connection"
-Cohesion: 0.07
-Nodes (3): Connection, fingerprint(), mappingValues()
+### Community 185 - "DataException"
+Cohesion: 0.09
+Nodes (4): {closure#1}(), DataException, ExceptionInterface, CastInterface
 
 ### Community 191 - "de"
 Cohesion: 0.21
 Nodes (4): ce(), de, dt(), he()
 
-### Community 195 - "InvalidArgumentException"
-Cohesion: 0.07
-Nodes (4): DatetimeCast, InvalidArgumentException, Message, ControllerTestTrait
-
-### Community 202 - "BaseBuilder.php"
-Cohesion: 0.14
-Nodes (3): {closure#4}(), {closure#7}(), ConditionalTrait
-
-### Community 203 - "ViewException"
-Cohesion: 0.15
-Nodes (3): Cell, ViewException, ViewDecoratorTrait
+### Community 198 - "ForeignCharacters"
+Cohesion: 0.33
+Nodes (5): ForeignCharacters, ForeignCharacters, convert_accented_characters(), mb_url_title(), url_title()
 
 ### Community 206 - "optimize-assets.cjs"
 Cohesion: 0.22
 Nodes (10): fs, gzip, gzipAsset(), main(), path, { promisify }, resizeWebp(), root (+2 more)
 
-### Community 208 - "FileLocatorInterface"
-Cohesion: 0.09
-Nodes (7): Routing, View, FileLocatorInterface, Routing, View, {closure#1}(), ViewDecoratorInterface
-
 ### Community 213 - "summarize_laba_rugi.mjs"
 Cohesion: 0.15
 Nodes (12): checks, computed, detailRanges, details, formulaCells, formulaKinds, reported, sections (+4 more)
+
+### Community 217 - "AssetWorkbookParser"
+Cohesion: 0.33
+Nodes (4): AssetWorkbookParser, assetRow(), cell(), workbook()
 
 ### Community 221 - "analyze_rka_relationship.mjs"
 Cohesion: 0.27
@@ -969,17 +967,13 @@ Nodes (11): assert, document, documentEvents, fields, fs, inside, picker, snippe
 Cohesion: 0.17
 Nodes (10): assert, button, close, dialog, form, fs, open, snippet (+2 more)
 
-### Community 224 - "BaseCommand"
-Cohesion: 0.06
-Nodes (12): SetupDataAset, BaseCommand, ClearCache, MigrateStatus, ControllerGenerator, EntityGenerator, Help, ClearDebugbar (+4 more)
-
 ### Community 226 - "bulk.php"
 Cohesion: 0.19
 Nodes (11): assertBulk(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#2}(), {closure#3}(), {closure#8}(), {closure#9}() (+3 more)
 
-### Community 228 - ".date"
-Cohesion: 0.23
-Nodes (3): DummyOperationalData, PksWorkflowDummyData, VehicleMonitoringDummyData
+### Community 229 - "LegacyAccounting202609"
+Cohesion: 0.07
+Nodes (7): CreateAccountingLrOracleMappings, AddBranchPremiumRevenueOracleMapping, AddBranchSubrogationTaxOracleMapping, AddOutsideTravelOracleAlias, LegacyAccounting202609, Historical accounting migration dependencies, Isolated integration verification
 
 ### Community 232 - "pagination.php"
 Cohesion: 0.14
@@ -989,21 +983,9 @@ Nodes (3): BaseController, DataAsetModel, TestRequest
 Cohesion: 0.15
 Nodes (11): assert, button, close, dialog, file, form, fs, open (+3 more)
 
-### Community 234 - "BaseCollector"
-Cohesion: 0.06
-Nodes (7): BaseCollector, Events, Files, Logs, Routes, Timers, Views
-
-### Community 236 - "CodeIgniter.php"
-Cohesion: 0.05
-Nodes (9): Feature, Timer, HTTPExceptionInterface, BadRequestException, RedirectException, Method, Request, ResponsableInterface (+1 more)
-
-### Community 240 - "SouvenirInventaris.php"
-Cohesion: 0.05
+### Community 240 - "SouvenirPickupProofPdf"
+Cohesion: 0.09
 Nodes (4): InventoryLoanProofPdf, InventoryReturnProofPdf, SouvenirPickupProofPdf, SouvenirReturnProofPdf
-
-### Community 244 - "BaseTransformer"
-Cohesion: 0.13
-Nodes (3): ApiException, BaseTransformer, TransformerInterface
 
 ### Community 245 - "monitoring_expand.js"
 Cohesion: 0.11
@@ -1021,17 +1003,9 @@ Nodes (5): result, mixed, reversals, grouped, result
 Cohesion: 0.16
 Nodes (5): ExceptionInterface, InvalidArgumentException, RuntimeException, InvalidArgumentException, LoggerAwareInterface
 
-### Community 250 - "Validation"
-Cohesion: 0.10
-Nodes (3): array_flatten_with_dots(), ValidationException, Validation
-
 ### Community 254 - "Throwable"
-Cohesion: 0.09
-Nodes (8): Exceptions, BaseExceptionHandler, {closure#1}(), ExceptionHandler, ExceptionHandlerInterface, {closure#1}(), Exceptions, LogLevel
-
-### Community 256 - "Postgre/Builder.php"
-Cohesion: 0.19
-Nodes (3): {closure#2}(), {closure#3}(), {closure#9}()
+Cohesion: 0.08
+Nodes (9): Exceptions, OracleLrImportService, BaseExceptionHandler, {closure#1}(), ExceptionHandler, ExceptionHandlerInterface, {closure#1}(), Exceptions (+1 more)
 
 ### Community 257 - "Product Requirements Document (PRD)"
 Cohesion: 0.20
@@ -1042,24 +1016,28 @@ Cohesion: 0.04
 Nodes (9): BinaryPlugin, ColorPlugin, TimestampPlugin, ColorValue, AbstractRepresentation, BinaryRepresentation, ColorRepresentation, StringRepresentation (+1 more)
 
 ### Community 262 - "inflector_helper.php"
+Cohesion: 0.18
+Nodes (10): class_basename(), camelize(), counted(), decamelize(), is_pluralizable(), ordinal(), ordinalize(), pascalize() (+2 more)
+
+### Community 263 - "BaseBuilder.php"
 Cohesion: 0.14
-Nodes (12): CellGenerator, ModelGenerator, class_basename(), camelize(), counted(), decamelize(), is_pluralizable(), ordinal() (+4 more)
+Nodes (3): {closure#4}(), {closure#7}(), ConditionalTrait
 
 ### Community 265 - "require-dev"
 Cohesion: 0.22
 Nodes (9): require-dev, codeigniter/coding-standard, fakerphp/faker, friendsofphp/php-cs-fixer, kint-php/kint, mikey179/vfsstream, nexusphp/cs-config, phpunit/phpunit (+1 more)
 
 ### Community 266 - "DataConverter"
-Cohesion: 0.17
-Nodes (4): DataCaster, DataConverter, {closure#1}(), {closure#2}()
+Cohesion: 0.20
+Nodes (3): DataCaster, DataConverter, {closure#1}()
 
 ### Community 267 - "import_access.php"
 Cohesion: 0.22
 Nodes (4): BaseController, ForbiddenRequest, redirect(), RedirectResponse
 
-### Community 271 - "Session"
-Cohesion: 0.09
-Nodes (7): Cookie, Session, MigrationGenerator, Response, BaseHandler, MockResponse, LoggerAwareTrait
+### Community 273 - "FileLocatorInterface"
+Cohesion: 0.05
+Nodes (9): Routing, View, FileLocatorInterface, Commands, Routing, View, {closure#1}(), {closure#2}() (+1 more)
 
 ### Community 274 - "export_document.php"
 Cohesion: 0.31
@@ -1077,6 +1055,14 @@ Nodes (9): badge, code, document, fields, form, fs, path, vm (+1 more)
 Cohesion: 0.06
 Nodes (8): ClassStaticsPlugin, ClassStringsPlugin, ClassConstContext, ClassDeclaredContext, DoubleAccessMemberContext, PropertyContext, StaticPropertyContext, UninitializedValue
 
+### Community 282 - "Request"
+Cohesion: 0.12
+Nodes (4): FilterCollector, FilterFinder, Method, Request
+
+### Community 287 - "Postgre/Builder.php"
+Cohesion: 0.19
+Nodes (3): {closure#2}(), {closure#3}(), {closure#9}()
+
 ### Community 291 - "CodeIgniter 4 Framework"
 Cohesion: 0.29
 Nodes (6): CodeIgniter 4 Framework, Contributing, Important Change with index.php, Repository Management, Server Requirements, What is CodeIgniter?
@@ -1093,10 +1079,6 @@ Nodes (6): require, ext-intl, ext-mbstring, laminas/laminas-escaper, php, psr/lo
 Cohesion: 0.18
 Nodes (10): Creating Tests, Database Tests, Generating Code Coverage, PHPUnit XML Configuration, Requirements, Resources, Running Application Tests, Running the tests (+2 more)
 
-### Community 297 - "Cell"
-Cohesion: 0.17
-Nodes (4): getProperties(), PropertiesTrait, Cell, {closure#2}()
-
 ### Community 299 - "5. Modul Dokumen dan Security"
 Cohesion: 0.29
 Nodes (7): 5.1 Dokumen masuk, 5.2 Dokumen keluar dan distribusi, 5.3 Alur wajib dokumen, 5. Modul Dokumen dan Security, Kebutuhan, Kebutuhan, Kriteria penerimaan utama
@@ -1105,9 +1087,17 @@ Nodes (7): 5.1 Dokumen masuk, 5.2 Dokumen keluar dan distribusi, 5.3 Alur wajib 
 Cohesion: 0.25
 Nodes (4): monitoringDialog, monitoringExportDialog, refreshMonitoringEditor(), syncMonitoringNoteStyles()
 
+### Community 321 - "ZipArchive"
+Cohesion: 0.10
+Nodes (4): {closure#1}(), MagangWorkbookParser, {closure#1}(), SdmEmployeeWorkbookParser
+
 ### Community 324 - "LoggerInterface"
 Cohesion: 0.13
 Nodes (3): Controller, BaseResource, LoggerInterface
+
+### Community 331 - "Akutansi.php"
+Cohesion: 0.15
+Nodes (4): {closure#1}(), {closure#10}(), {closure#12}(), {closure#3}()
 
 ### Community 339 - "4. Kebutuhan fungsional lintas modul"
 Cohesion: 0.33
@@ -1117,14 +1107,6 @@ Nodes (6): 4. Kebutuhan fungsional lintas modul, FR-CORE-01 — Autentikasi dan 
 Cohesion: 0.33
 Nodes (6): 7.1 Data aset, 7.2 PKS Barang dan Jasa, 7.3 Dokumen SPK, 7.4 Monitoring kendaraan, 7.5 Pengadaan dan non-belanja modal, 7. Modul Bagian Umum
 
-### Community 345 - "6. Modul Agendaris"
-Cohesion: 0.40
-Nodes (5): 6.1 Register agenda dan disposisi, 6.2 Dashboard Agendaris, 6.3 ATK Kantor, 6.4 Souvenir dan inventaris, 6. Modul Agendaris
-
-### Community 347 - "ExceptionInterface"
-Cohesion: 0.29
-Nodes (6): BadFunctionCallException, ExceptionInterface, format_number(), number_to_amount(), number_to_currency(), number_to_size()
-
 ### Community 350 - "8. Modul SDM & Teller"
 Cohesion: 0.40
 Nodes (5): 8.1 Disposisi dokumen, 8.2 SDM Jatim, 8.3 Kehadiran dan kalender, 8.4 Lembur, magang, dan SPPD, 8. Modul SDM & Teller
@@ -1133,13 +1115,9 @@ Nodes (5): 8.1 Disposisi dokumen, 8.2 SDM Jatim, 8.3 Kehadiran dan kalender, 8.4
 Cohesion: 0.40
 Nodes (5): 9.1 RKA Kanwil, 9.2 Monitoring anggaran, 9.3 Bukti bayar, 9.4 Laporan laba/rugi, BOPO, simulasi, dan ekspor, 9. Modul Akuntansi
 
-### Community 363 - "TestException"
-Cohesion: 0.40
-Nodes (3): TestException, fake(), mock()
-
-### Community 375 - "Config/Events.php"
-Cohesion: 0.32
-Nodes (3): {closure#1}(), {closure#3}(), HotReloader
+### Community 386 - "Cells/Cell.php"
+Cohesion: 0.24
+Nodes (3): getProperties(), PropertiesTrait, {closure#2}()
 
 ### Community 391 - "autoload"
 Cohesion: 0.50
@@ -1157,49 +1135,61 @@ Nodes (4): support, forum, slack, source
 Cohesion: 0.50
 Nodes (3): [inputPath, outputPath], requests, results
 
-### Community 545 - "LegacyAccounting202609"
-Cohesion: 0.06
-Nodes (7): CreateAccountingLrOracleMappings, AddBranchPremiumRevenueOracleMapping, AddBranchSubrogationTaxOracleMapping, AddOutsideTravelOracleAlias, CreateAccountingLrSourceAdjustments, CreateAccountingLrSourceAdjustmentRequests, LegacyAccounting202609
+### Community 411 - "10. Model data target"
+Cohesion: 0.40
+Nodes (5): 10.1 Fondasi target Laravel, 10.2 Tabel bisnis yang perlu dimigrasikan, 10.3 Relasi kritis, 10. Model data target, Aturan data wajib
 
 ### Community 568 - "global_select_layout.cjs"
 Cohesion: 0.17
 Nodes (9): assert, { chromium }, assert, assertPosition(), box(), { chromium }, options, path (+1 more)
 
-### Community 577 - "12. Kebutuhan nonfungsional"
+### Community 569 - "6. Modul Agendaris"
+Cohesion: 0.40
+Nodes (5): 6.1 Register agenda dan disposisi, 6.2 Dashboard Agendaris, 6.3 ATK Kantor, 6.4 Souvenir dan inventaris, 6. Modul Agendaris
+
+### Community 576 - "DotEnv"
+Cohesion: 0.09
+Nodes (6): GenerateKey, env(), is_windows(), {closure#1}(), DotEnv, Encryption
+
+### Community 611 - "Utilities/Routes.php"
+Cohesion: 0.19
+Nodes (3): Routes, SampleURIGenerator, DefinedRouteCollector
+
+### Community 624 - "12. Kebutuhan nonfungsional"
 Cohesion: 0.50
 Nodes (4): 12. Kebutuhan nonfungsional, Keamanan, Kinerja dan pengalaman pengguna, Kualitas dan operasional
 
-### Community 589 - "11. Arsitektur Laravel yang direkomendasikan"
+### Community 625 - "11. Arsitektur Laravel yang direkomendasikan"
 Cohesion: 0.67
 Nodes (3): 11. Arsitektur Laravel yang direkomendasikan, Ketentuan implementasi, Pendekatan
 
-### Community 594 - "13. Strategi migrasi data"
+### Community 626 - "13. Strategi migrasi data"
 Cohesion: 0.67
 Nodes (3): 13. Strategi migrasi data, Tahap migrasi, Validasi migrasi wajib
 
-### Community 595 - "1. Ringkasan produk"
+### Community 627 - "1. Ringkasan produk"
 Cohesion: 0.67
 Nodes (3): 1. Ringkasan produk, Indikator keberhasilan, Sasaran bisnis
 
 ## Knowledge Gaps
-- **331 isolated node(s):** `toggle`, `password`, `monitoringDialog`, `monitoringExportDialog`, `name` (+326 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3288 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **439 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **336 isolated node(s):** `toggle`, `password`, `monitoringDialog`, `monitoringExportDialog`, `name` (+331 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3344 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **449 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ResponseInterface` connect `ResponseInterface` to `Sdm`, `db_connect`, `service`, `AccountSessionManager`, `MessageInterface`, `csrf_hash`, `BuktiBayar`, `Session`, `CLIRequest`, `PageNotFoundException`, `DokumenMasuk`, `Sdm.php`, `RedirectResponse`, `Router`, `current_url`, `Agendaris`, `TestResponse`, `Header`, `system/Config/Services.php`, `URI`, `Magang`, `ContentSecurityPolicy`, `CodeIgniter`, `PagerInterface`, `DokumenSpk`, `InvalidArgumentException`, `LoggerInterface`, `Filters`, `Toolbar`, `ResponseTrait`, `DateTime`, `FileLocatorInterface`, `CURLRequest`, `Cors`, `Closure`, `config`, `AtkKantor`, `CodeIgniter.php`, `.view`, `SouvenirInventaris.php`, `SecurityException`, `Validation`, `Throwable`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+- **Why does `Migration` connect `Migration` to `CreateAccountingBuktiBayar`, `AddTanggalSecurityToDokumenMasuk`, `NormalizeVehicleMaintenanceSchedule`, `NormalizeVehicleManagementUnit`, `AddVehicleCustomName`, `CreateAgendarisSouvenirPengembalian`, `CreateAccountingLrRecapOverrides`, `AddSoftDeleteActorMetadata`, `EnableSoftDeletesAcrossApplication`, `CreateAgendarisSouvenirPengembalianItems`, `AddBerkasToAccountingBuktiBayar`, `ImproveAccountingLrMappingLabels`, `AddSatuanToAgendarisSouvenirInventaris`, `CreateAgendarisInventarisPengembalianItems`, `AddPengambilanToDokumenMasuk`, `CreateSdmOvertimeRecap`, `AddFotoAsetLink`, `CreateSdmSppd`, `AddRolesAndOperationalUsers`, `CreateDokumenKeluar`, `RemovePenerimaanFromDokumenKeluar`, `NormalizeVehicleServiceBudget`, `AddTanggalSecurityToDokumenKeluar`, `CreateMonitoringAnggaranNotes`, `CreateAgendarisAtkKantor`, `AlignSecurityHandoverWithRecipient`, `CreateVehicleMonitoring`, `CreateAgendarisInventarisPeminjamanItems`, `CreateAccountingLrSourceAdjustments`, `CreateAccountingLrSourceAdjustmentRequests`, `AddWorkUnitToSdmEmployeeProfiles`, `AddPenyerahanAtToDokumenMasuk`, `AddJenisToAgendarisSouvenirInventaris`, `CreateAgendarisInventarisPengembalian`, `AddSatuanToAgendarisAtkKantor`, `AddProgresToDokumenKeluar`, `AddOutgoingWorkflowTimestamps`, `CreatePksBarangJasaModule`, `CreateAccountingRkaBudgets`, `CreateAgendarisInventarisPeminjaman`, `CreateAgendarisStockReceipts`, `Database`, `LrReportRows`, `AddReportBasisToOracleLrImports`, `CreateSdmEmployeeProfiles`, `AddNomorTanggalAgendarisToAgendaris`, `AddDispositionTrackingToAgendaris`, `AddVehicleCustomDriver`, `CreateSdmAttendanceRecap`, `AddColumnScopeToAccountingLrFormulaRules`, `AddKeteranganToAgendarisSouvenirPengambilan`, `CreateAgendarisAtkStockReceipts`, `LrFormulaService`, `AddPerihalPenerimaToDokumenMasuk`, `MakeAgendarisIndependent`, `AddJumlahDanEkspedisiToDokumenKeluar`, `LegacyAccounting202609`, `CorrectCabangSurabayaAttendanceWorkUnit`, `NormalizeSdmManagerTitles`, `CreateDataAset`, `RenameAgendarisSouvenirNamaToNamaItem`, `ExampleMigration`, `AddSatuanJumlahToDokumenMasuk`, `ClassifyOnDutyRequestAttendance`, `ShowOnDutyRequestOnHolidays`, `AddCompositionMappingToSdmEmployeeProfiles`, `CreateUserSessions`, `SeparateAttendanceIncompleteCodes`, `NormalizeMissingAttendanceAsTa`, `SwapAttendanceIncompleteCodes`, `NormalizeAttendanceHolidayAndLeaveCodes`, `AddLateCheckoutMissingCode`, `CreateUserSessionUsageLogs`, `NormalizeCbLeaveCodes`, `NormalizePlainCbLeaveCode`, `NormalizeAdditionalEssLeaveCodes`, `SplitUmumUserRole`, `AddSoftDeleteToOracleLrImports`, `CreateDokumenMasuk`, `RemoveNomorAgendaFromDokumenMasuk`, `CreateAgendaris`, `AddBerkasToAgendaris`, `AddWorkflowToDokumenKeluar`, `CreateSecurityHandoverHistory`, `ChangeJumlahDokumenToVarchar`, `RenameWaitingProgressDokumenKeluar`, `AddKeperluanKegiatanToAgendarisSouvenirPengembalian`, `AddDokumenLinkToDokumenKeluar`, `AddPengambilanAtToDokumenMasuk`, `CreateSdmAttendanceCalendar`, `AddAgendarisCompletionToDokumenKeluar`, `SimplifyPksItemToKeterangan`, `AddShiftHandoverToDokumenMasuk`, `AddAdminLoginPin`, `AddJangkaWaktuToPksDokumen`, `RemoveVehicleNextServiceKilometer`, `CreateDokumenSpk`, `RemoveCatatanFromDokumenSpk`, `AddAttendanceWorkUnitAndReportingPeriod`, `FixVehicleActivityLogForeignKey`, `AddVehicleCustomStatus`, `CreateDistribusiDokumen`, `AddNomorAgendaToDokumenMasuk`, `NormalizeVehicleStatusOptions`, `CreateSdmMagang`, `AddSecurityToDokumenKeluar`, `AddDisposisiToAgendaris`, `AddVehicleInternalPic`, `SyncVehicleKilometerFromMaintenance`, `CreateUsers`, `AddVehicleServiceBudget`, `AddSoftDeleteToSdmAttendanceImports`, `CreateOutgoingSecurityHandoverHistory`, `AddVehicleOwnershipStatus`, `ExtendAgendarisDispositionToFiveSteps`, `CreateOracleLrImports`, `AddJumlahToAgendarisSouvenirPengambilanItems`, `ClearDeletedAccountingLrImportCache`, `AddWorkUnitToDokumenKeluar`, `ClassifyLateAttendance`, `ReplaceAgendarisFileWithLink`, `AddSoftDeleteToAccountingRkaBudgets`, `SyncPickedDocumentsToAgendaris`, `CreateAgendarisSouvenirInventaris`?**
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Are the 180 inferred relationships involving `service()` (e.g. with `.run()` and `{closure#1}()`) actually correct?**
   _`service()` has 180 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `toggle`, `password`, `monitoringDialog` to the rest of the system?**
-  _331 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _336 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `tn` be split into smaller, more focused modules?**
   _Cohesion score 0.03749531308586427 - nodes in this community are weakly interconnected._
-- **Why does `Migration` connect `Migration` to `CreateAccountingBuktiBayar`, `AddTanggalSecurityToDokumenMasuk`, `LegacyAccounting202609`, `NormalizeVehicleMaintenanceSchedule`, `NormalizeVehicleManagementUnit`, `AddVehicleCustomName`, `RestrictDokumenSpkToSpkOnly`, `CreateAgendarisSouvenirPengembalian`, `SetVehicleMaintenanceToThreeMonths`, `CreateAccountingLrRecapOverrides`, `AddSoftDeleteActorMetadata`, `EnableSoftDeletesAcrossApplication`, `CreateAgendarisSouvenirPengembalianItems`, `AddBerkasToAccountingBuktiBayar`, `ImproveAccountingLrMappingLabels`, `AddSatuanToAgendarisSouvenirInventaris`, `CreateSdmAttendanceRecap`, `ExampleMigration`, `CreateAgendarisInventarisPengembalianItems`, `CreateSdmOvertimeRecap`, `AddKeperluanKegiatanToAgendarisSouvenirPengambilan`, `AddFotoAsetLink`, `CreateSdmSppd`, `AddRolesAndOperationalUsers`, `AddPenyerahanAtToDokumenMasuk`, `AddNomorTanggalAgendarisToAgendaris`, `NormalizeVehicleServiceBudget`, `CreateMonitoringAnggaranNotes`, `CreateAgendarisAtkKantor`, `CreateAgendarisInventarisPeminjamanItems`, `AddKeteranganToAgendarisSouvenirPengambilan`, `CreateAgendarisInventarisPengembalian`, `AddSatuanToAgendarisAtkKantor`, `AddProgresToDokumenKeluar`, `AddOutgoingWorkflowTimestamps`, `CreatePksBarangJasaModule`, `CreateAccountingRkaBudgets`, `Database`, `OracleLrSalaryParser`, `AddReportBasisToOracleLrImports`, `CreateSdmEmployeeProfiles`, `LrFormulaService`, `AddSatuanJumlahToDokumenMasuk`, `AddDispositionTrackingToAgendaris`, `CreateDataAset`, `CreateAgendarisSouvenirPengambilanItems`, `ClassifyOnDutyRequestAttendance`, `ShowOnDutyRequestOnHolidays`, `AddCompositionMappingToSdmEmployeeProfiles`, `CreateUserSessions`, `SeparateAttendanceIncompleteCodes`, `NormalizeMissingAttendanceAsTa`, `SwapAttendanceIncompleteCodes`, `NormalizeAttendanceHolidayAndLeaveCodes`, `AddLateCheckoutMissingCode`, `CreateUserSessionUsageLogs`, `NormalizeCbLeaveCodes`, `NormalizePlainCbLeaveCode`, `NormalizeAdditionalEssLeaveCodes`, `RenameAgendarisSouvenirNamaToNamaItem`, `SplitUmumUserRole`, `AddSoftDeleteToOracleLrImports`, `CreateDokumenMasuk`, `RemoveNomorAgendaFromDokumenMasuk`, `CreateAgendaris`, `MakeAgendarisIndependent`, `AddBerkasToAgendaris`, `AddWorkflowToDokumenKeluar`, `AddJumlahDanEkspedisiToDokumenKeluar`, `CreateSecurityHandoverHistory`, `ChangeJumlahDokumenToVarchar`, `RenameWaitingProgressDokumenKeluar`, `AddKeperluanKegiatanToAgendarisSouvenirPengembalian`, `AddDokumenLinkToDokumenKeluar`, `AddPengambilanAtToDokumenMasuk`, `CreateSdmAttendanceCalendar`, `AddAgendarisCompletionToDokumenKeluar`, `SimplifyPksItemToKeterangan`, `AddShiftHandoverToDokumenMasuk`, `AddBerkasUrlToAccountingBuktiBayar`, `AddAdminLoginPin`, `CreateAgendarisSouvenirPengambilan`, `AddJangkaWaktuToPksDokumen`, `RemoveVehicleNextServiceKilometer`, `CreateDokumenSpk`, `RemoveCatatanFromDokumenSpk`, `AddAttendanceWorkUnitAndReportingPeriod`, `FixVehicleActivityLogForeignKey`, `AddVehicleCustomStatus`, `CreateDistribusiDokumen`, `AddNomorAgendaToDokumenMasuk`, `NormalizeVehicleStatusOptions`, `CreateSdmMagang`, `AddSecurityToDokumenKeluar`, `AddDisposisiToAgendaris`, `AddVehicleInternalPic`, `SyncVehicleKilometerFromMaintenance`, `CreateUsers`, `AddVehicleServiceBudget`, `AddProgresToAgendaris`, `AddSoftDeleteToSdmAttendanceImports`, `AddSdmProcessingLockToAgendaris`, `CreateOutgoingSecurityHandoverHistory`, `AddVehicleOwnershipStatus`, `AddVehicleCustomDriver`, `ExtendAgendarisDispositionToFiveSteps`, `CreateOracleLrImports`, `AddJumlahToAgendarisSouvenirPengambilanItems`, `CreateAgendarisAtkPengambilan`, `CorrectCabangSurabayaAttendanceWorkUnit`, `ClearDeletedAccountingLrImportCache`, `AddWorkUnitToDokumenKeluar`, `ClassifyLateAttendance`, `ReplaceAgendarisFileWithLink`, `AddSoftDeleteToAccountingRkaBudgets`, `SyncPickedDocumentsToAgendaris`, `AddColumnScopeToAccountingLrFormulaRules`, `RebasePksDocumentSequence`, `CreateAgendarisSouvenirInventaris`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
-- **Should `GeneratorTrait` be split into smaller, more focused modules?**
-  _Cohesion score 0.0666049953746531 - nodes in this community are weakly interconnected._
-- **Why does `BaseConnection` connect `BaseConnection` to `DatabaseHandler`, `service`, `AccountSessionManager`, `Connection`, `Utils`, `BadMethodCallException`, `Forge`, `CIUnitTestCase`, `IncomingRequest`, `Connection`, `ConnectionInterface`, `InvalidArgumentException`, `ValidationInterface`, `Forge`, `MockConnection`, `Table`, `Connection`, `Database`, `stdClass`, `Connection`, `BaseModel.php`, `Connection`, `ShowTableInfo`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+- **Why does `InvalidArgumentException` connect `InvalidArgumentException` to `text_helper.php`, `FilterTestTrait`, `UploadedFileInterface`, `service`, `BaseBuilder.php`, `DataConverter`, `BaseModel`, `CLI`, `DOMElement`, `FileLocatorInterface`, `Connection`, `Router`, `FileCollection`, `ExceptionInterface`, `Services`, `CookieStore`, `Modules`, `Forge`, `Postgre/Builder.php`, `BaseBuilder`, `RuntimeException`, `DatabaseException`, `File`, `RouteCollection`, `RouteCollectionInterface`, `UploadedFile`, `system/Config/Services.php`, `TestResponse`, `Model`, `Seeder`, `IncomingRequest`, `PhpStreamWrapper`, `DataException`, `MessageTrait`, `ContentSecurityPolicy`, `CodeIgniter`, `Cookie`, `Factories`, `ConnectionInterface`, `LogicException`, `Images`, `HTTPException`, `RequestInterface`, `CURLRequest`, `Superglobals`, `Database`, `.resetWrite`, `ValidationException`, `Closure`, `Security`, `stdClass`, `OutgoingRequest`, `Rules`, `Test/Fabricator.php`, `ArrayHelper`, `BaseHandler`, `DateTime`, `Validation`, `ShowTableInfo`, `ArrayHelper.php`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+- **Should `BaseCommand` be split into smaller, more focused modules?**
+  _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._
+- **Why does `ResponseInterface` connect `ResponseInterface` to `Sdm`, `db_connect`, `service`, `AccountSessionManager`, `MessageInterface`, `csrf_hash`, `PageNotFoundException`, `ResourceController`, `CLIRequest`, `Router`, `RedirectResponse`, `AutoRouter`, `FileLocatorInterface`, `Services`, `ResourcePresenter`, `system/Config/Services.php`, `Header`, `Model`, `Response`, `TestResponse`, `URI`, `BaseController`, `Magang`, `ContentSecurityPolicy`, `CodeIgniter`, `PagerInterface`, `DokumenSpk`, `LoggerInterface`, `Filters`, `Akutansi.php`, `ResponseTrait`, `RequestInterface`, `CURLRequest`, `Agendaris`, `ValidationException`, `Closure`, `config`, `.view`, `DateTime`, `SecurityException`, `Throwable`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._

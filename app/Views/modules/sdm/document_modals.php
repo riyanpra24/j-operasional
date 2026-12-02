@@ -373,7 +373,6 @@
             if (!response.ok || !result.success) throw result;
             const targetUrl = result.redirect_url || currentDocumentListUrl();
             closeModal(editModal);
-            if (window.OperationalTable?.refreshActive?.(targetUrl)) return;
             window.location.assign(targetUrl);
         } catch (error) {
             const errors = Array.isArray(error.errors) ? error.errors : [error.message || 'Perubahan disposisi belum berhasil disimpan.'];
